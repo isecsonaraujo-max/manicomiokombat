@@ -1,0 +1,535 @@
+{
+  "idle": {
+    "url": "/assets/scorpion/sheets/idle.png",
+    "frameCount": 2,
+    "cellW": 108,
+    "cellH": 114,
+    "anchorX": 53,
+    "anchorY": 114,
+    "rawFrameSizes": [
+      "106x113",
+      "96x111"
+    ]
+  },
+  "walk_fwd": {
+    "url": "/assets/scorpion/sheets/walk_fwd.png",
+    "frameCount": 2,
+    "cellW": 91,
+    "cellH": 114,
+    "anchorX": 43,
+    "anchorY": 114,
+    "rawFrameSizes": [
+      "82x113",
+      "89x111"
+    ]
+  },
+  "backward_walk": {
+    "url": "/assets/scorpion/sheets/backward_walk.png",
+    "frameCount": 3,
+    "cellW": 73,
+    "cellH": 85,
+    "anchorX": 37,
+    "anchorY": 85,
+    "rawFrameSizes": [
+      "66x84",
+      "65x83",
+      "71x82"
+    ]
+  },
+  "run": {
+    "url": "/assets/scorpion/sheets/run.png",
+    "frameCount": 3,
+    "cellW": 81,
+    "cellH": 82,
+    "anchorX": 37,
+    "anchorY": 82,
+    "rawFrameSizes": [
+      "77x80",
+      "67x81",
+      "79x80"
+    ]
+  },
+  "crouch": {
+    "url": "/assets/scorpion/sheets/crouch.png",
+    "frameCount": 1,
+    "cellW": 84,
+    "cellH": 81,
+    "anchorX": 43,
+    "anchorY": 81,
+    "rawFrameSizes": [
+      "82x80"
+    ]
+  },
+  "jump": {
+    "url": "/assets/scorpion/sheets/jump.png",
+    "frameCount": 1,
+    "cellW": 141,
+    "cellH": 122,
+    "anchorX": 69,
+    "anchorY": 122,
+    "rawFrameSizes": [
+      "139x121"
+    ]
+  },
+  "fast_dash": {
+    "url": "/assets/scorpion/sheets/fast_dash.png",
+    "frameCount": 2,
+    "cellW": 98,
+    "cellH": 89,
+    "anchorX": 39,
+    "anchorY": 89,
+    "rawFrameSizes": [
+      "96x85",
+      "74x88"
+    ]
+  },
+  "punch": {
+    "url": "/assets/scorpion/sheets/punch.png",
+    "frameCount": 1,
+    "cellW": 130,
+    "cellH": 99,
+    "anchorX": 53,
+    "anchorY": 99,
+    "rawFrameSizes": [
+      "128x98"
+    ]
+  },
+  "uppercut": {
+    "url": "/assets/scorpion/sheets/uppercut.png",
+    "frameCount": 1,
+    "cellW": 97,
+    "cellH": 117,
+    "anchorX": 49,
+    "anchorY": 117,
+    "rawFrameSizes": [
+      "95x116"
+    ]
+  },
+  "low_punch": {
+    "url": "/assets/scorpion/sheets/low_punch.png",
+    "frameCount": 1,
+    "cellW": 114,
+    "cellH": 91,
+    "anchorX": 46,
+    "anchorY": 91,
+    "rawFrameSizes": [
+      "112x90"
+    ]
+  },
+  "high_kick": {
+    "url": "/assets/scorpion/sheets/high_kick.png",
+    "frameCount": 1,
+    "cellW": 111,
+    "cellH": 108,
+    "anchorX": 51,
+    "anchorY": 108,
+    "rawFrameSizes": [
+      "109x107"
+    ]
+  },
+  "sweep_kick": {
+    "url": "/assets/scorpion/sheets/sweep_kick.png",
+    "frameCount": 1,
+    "cellW": 161,
+    "cellH": 84,
+    "anchorX": 57,
+    "anchorY": 84,
+    "rawFrameSizes": [
+      "159x83"
+    ]
+  },
+  "air_punch": {
+    "url": "/assets/scorpion/sheets/air_punch.png",
+    "frameCount": 1,
+    "cellW": 109,
+    "cellH": 87,
+    "anchorX": 42,
+    "anchorY": 87,
+    "rawFrameSizes": [
+      "107x86"
+    ]
+  },
+  "air_kick": {
+    "url": "/assets/scorpion/sheets/air_kick.png",
+    "frameCount": 2,
+    "cellW": 88,
+    "cellH": 85,
+    "anchorX": 37,
+    "anchorY": 85,
+    "rawFrameSizes": [
+      "86x82",
+      "80x84"
+    ]
+  },
+  "spinning_kick": {
+    "url": "/assets/scorpion/sheets/spinning_kick.png",
+    "frameCount": 3,
+    "cellW": 144,
+    "cellH": 81,
+    "anchorX": 51,
+    "anchorY": 81,
+    "rawFrameSizes": [
+      "79x77",
+      "86x79",
+      "142x80"
+    ]
+  },
+  "heavy_overhead": {
+    "url": "/assets/scorpion/sheets/heavy_overhead.png",
+    "frameCount": 2,
+    "cellW": 86,
+    "cellH": 84,
+    "anchorX": 37,
+    "anchorY": 84,
+    "rawFrameSizes": [
+      "69x73",
+      "84x83"
+    ]
+  },
+  "sword_slash_combo": {
+    "url": "/assets/scorpion/sheets/sword_slash_combo.png",
+    "frameCount": 2,
+    "cellW": 76,
+    "cellH": 80,
+    "anchorX": 35,
+    "anchorY": 80,
+    "rawFrameSizes": [
+      "74x79",
+      "73x66"
+    ]
+  },
+  "spear_prep": {
+    "url": "/assets/scorpion/sheets/spear_prep.png",
+    "frameCount": 1,
+    "cellW": 119,
+    "cellH": 94,
+    "anchorX": 58,
+    "anchorY": 94,
+    "rawFrameSizes": [
+      "117x93"
+    ]
+  },
+  "spear_throw": {
+    "url": "/assets/scorpion/sheets/spear_throw.png",
+    "frameCount": 1,
+    "cellW": 216,
+    "cellH": 95,
+    "anchorX": 60,
+    "anchorY": 95,
+    "rawFrameSizes": [
+      "214x94"
+    ]
+  },
+  "spear_throw_body": {
+    "url": "/assets/scorpion/sheets/spear_throw_body.png",
+    "frameCount": 1,
+    "cellW": 132,
+    "cellH": 95,
+    "anchorX": 60,
+    "anchorY": 95,
+    "rawFrameSizes": [
+      "130x94"
+    ]
+  },
+  "extended_spear": {
+    "url": "/assets/scorpion/sheets/extended_spear.png",
+    "frameCount": 1,
+    "cellW": 282,
+    "cellH": 94,
+    "anchorX": 61,
+    "anchorY": 94,
+    "rawFrameSizes": [
+      "280x93"
+    ]
+  },
+  "extended_spear_body": {
+    "url": "/assets/scorpion/sheets/extended_spear_body.png",
+    "frameCount": 1,
+    "cellW": 139,
+    "cellH": 94,
+    "anchorX": 61,
+    "anchorY": 94,
+    "rawFrameSizes": [
+      "137x93"
+    ]
+  },
+  "extended_spear_projectile": {
+    "url": "/assets/scorpion/sheets/extended_spear_projectile.png",
+    "frameCount": 1,
+    "cellW": 145,
+    "cellH": 17,
+    "anchorX": 80,
+    "anchorY": 17,
+    "rawFrameSizes": [
+      "143x16"
+    ]
+  },
+  "get_over_here": {
+    "url": "/assets/scorpion/sheets/get_over_here.png",
+    "frameCount": 1,
+    "cellW": 251,
+    "cellH": 96,
+    "anchorX": 45,
+    "anchorY": 96,
+    "rawFrameSizes": [
+      "249x95"
+    ]
+  },
+  "get_over_here_body": {
+    "url": "/assets/scorpion/sheets/get_over_here_body.png",
+    "frameCount": 1,
+    "cellW": 118,
+    "cellH": 96,
+    "anchorX": 45,
+    "anchorY": 96,
+    "rawFrameSizes": [
+      "116x95"
+    ]
+  },
+  "spear_pull": {
+    "url": "/assets/scorpion/sheets/spear_pull.png",
+    "frameCount": 3,
+    "cellW": 84,
+    "cellH": 96,
+    "anchorX": 37,
+    "anchorY": 96,
+    "rawFrameSizes": [
+      "69x95",
+      "80x89",
+      "75x81"
+    ]
+  },
+  "chain_spear_attack": {
+    "url": "/assets/scorpion/sheets/chain_spear_attack.png",
+    "frameCount": 1,
+    "cellW": 230,
+    "cellH": 65,
+    "anchorX": 41,
+    "anchorY": 65,
+    "rawFrameSizes": [
+      "228x64"
+    ]
+  },
+  "teleport_punch": {
+    "url": "/assets/scorpion/sheets/teleport_punch.png",
+    "frameCount": 1,
+    "cellW": 130,
+    "cellH": 82,
+    "anchorX": 38,
+    "anchorY": 82,
+    "rawFrameSizes": [
+      "128x81"
+    ]
+  },
+  "teleport_dodge": {
+    "url": "/assets/scorpion/sheets/teleport_dodge.png",
+    "frameCount": 4,
+    "cellW": 66,
+    "cellH": 76,
+    "anchorX": 32,
+    "anchorY": 76,
+    "rawFrameSizes": [
+      "64x75",
+      "63x74",
+      "56x74",
+      "50x74"
+    ]
+  },
+  "fire_breath": {
+    "url": "/assets/scorpion/sheets/fire_breath.png",
+    "frameCount": 1,
+    "cellW": 194,
+    "cellH": 80,
+    "anchorX": 43,
+    "anchorY": 80,
+    "rawFrameSizes": [
+      "192x79"
+    ]
+  },
+  "ground_flame": {
+    "url": "/assets/scorpion/sheets/ground_flame.png",
+    "frameCount": 1,
+    "cellW": 304,
+    "cellH": 92,
+    "anchorX": 142,
+    "anchorY": 92,
+    "rawFrameSizes": [
+      "302x91"
+    ]
+  },
+  "ground_flame_caster": {
+    "url": "/assets/scorpion/sheets/ground_flame_caster.png",
+    "frameCount": 1,
+    "cellW": 71,
+    "cellH": 81,
+    "anchorX": 31,
+    "anchorY": 81,
+    "rawFrameSizes": [
+      "69x80"
+    ]
+  },
+  "block": {
+    "url": "/assets/scorpion/sheets/block.png",
+    "frameCount": 1,
+    "cellW": 83,
+    "cellH": 98,
+    "anchorX": 41,
+    "anchorY": 98,
+    "rawFrameSizes": [
+      "81x97"
+    ]
+  },
+  "parry_counter": {
+    "url": "/assets/scorpion/sheets/parry_counter.png",
+    "frameCount": 2,
+    "cellW": 76,
+    "cellH": 70,
+    "anchorX": 33,
+    "anchorY": 70,
+    "rawFrameSizes": [
+      "69x63",
+      "73x69"
+    ]
+  },
+  "guard_break": {
+    "url": "/assets/scorpion/sheets/guard_break.png",
+    "frameCount": 3,
+    "cellW": 81,
+    "cellH": 70,
+    "anchorX": 38,
+    "anchorY": 70,
+    "rawFrameSizes": [
+      "70x66",
+      "68x69",
+      "61x63"
+    ]
+  },
+  "getting_up": {
+    "url": "/assets/scorpion/sheets/getting_up.png",
+    "frameCount": 3,
+    "cellW": 76,
+    "cellH": 71,
+    "anchorX": 37,
+    "anchorY": 71,
+    "rawFrameSizes": [
+      "63x33",
+      "74x44",
+      "53x70"
+    ]
+  },
+  "dizzy_stun": {
+    "url": "/assets/scorpion/sheets/dizzy_stun.png",
+    "frameCount": 2,
+    "cellW": 96,
+    "cellH": 79,
+    "anchorX": 51,
+    "anchorY": 79,
+    "rawFrameSizes": [
+      "94x77",
+      "84x78"
+    ]
+  },
+  "victory_taunt": {
+    "url": "/assets/scorpion/sheets/victory_taunt.png",
+    "frameCount": 2,
+    "cellW": 76,
+    "cellH": 75,
+    "anchorX": 37,
+    "anchorY": 75,
+    "rawFrameSizes": [
+      "72x74",
+      "73x74"
+    ]
+  },
+  "fx_chains": {
+    "url": "/assets/scorpion/sheets/fx_chains.png",
+    "frameCount": 4,
+    "cellW": 121,
+    "cellH": 62,
+    "anchorX": 67,
+    "anchorY": 62,
+    "rawFrameSizes": [
+      "65x61",
+      "75x51",
+      "60x51",
+      "119x50"
+    ]
+  },
+  "fx_flame_burst": {
+    "url": "/assets/scorpion/sheets/fx_flame_burst.png",
+    "frameCount": 3,
+    "cellW": 86,
+    "cellH": 86,
+    "anchorX": 43,
+    "anchorY": 86,
+    "rawFrameSizes": [
+      "75x70",
+      "82x81",
+      "84x85"
+    ]
+  },
+  "fx_ground_flame_pillars": {
+    "url": "/assets/scorpion/sheets/fx_ground_flame_pillars.png",
+    "frameCount": 4,
+    "cellW": 63,
+    "cellH": 92,
+    "anchorX": 30,
+    "anchorY": 92,
+    "rawFrameSizes": [
+      "54x86",
+      "50x84",
+      "58x91",
+      "56x83"
+    ]
+  },
+  "fx_dust": {
+    "url": "/assets/scorpion/sheets/fx_dust.png",
+    "frameCount": 3,
+    "cellW": 79,
+    "cellH": 64,
+    "anchorX": 40,
+    "anchorY": 64,
+    "rawFrameSizes": [
+      "67x54",
+      "72x55",
+      "73x63"
+    ]
+  },
+  "fx_impact": {
+    "url": "/assets/scorpion/sheets/fx_impact.png",
+    "frameCount": 3,
+    "cellW": 82,
+    "cellH": 81,
+    "anchorX": 41,
+    "anchorY": 81,
+    "rawFrameSizes": [
+      "72x79",
+      "76x80",
+      "79x70"
+    ]
+  },
+  "fx_slash": {
+    "url": "/assets/scorpion/sheets/fx_slash.png",
+    "frameCount": 3,
+    "cellW": 76,
+    "cellH": 73,
+    "anchorX": 30,
+    "anchorY": 73,
+    "rawFrameSizes": [
+      "71x69",
+      "67x71",
+      "64x72"
+    ]
+  },
+  "fx_teleport_smoke": {
+    "url": "/assets/scorpion/sheets/fx_teleport_smoke.png",
+    "frameCount": 1,
+    "cellW": 85,
+    "cellH": 79,
+    "anchorX": 43,
+    "anchorY": 79,
+    "rawFrameSizes": [
+      "83x78"
+    ]
+  }
+}

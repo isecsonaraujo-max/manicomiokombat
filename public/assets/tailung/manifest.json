@@ -1,0 +1,344 @@
+{
+  "idle": {
+    "url": "/assets/tailung/sheets/idle.png",
+    "frameCount": 3,
+    "cellW": 86,
+    "cellH": 101,
+    "anchorX": 45,
+    "anchorY": 101,
+    "refHeight": 105
+  },
+  "walk_fwd": {
+    "url": "/assets/tailung/sheets/walk_fwd.png",
+    "frameCount": 4,
+    "cellW": 92,
+    "cellH": 101,
+    "anchorX": 51,
+    "anchorY": 101,
+    "refHeight": 105
+  },
+  "run": {
+    "url": "/assets/tailung/sheets/run.png",
+    "frameCount": 3,
+    "cellW": 94,
+    "cellH": 94,
+    "anchorX": 49,
+    "anchorY": 94,
+    "refHeight": 105
+  },
+  "dash": {
+    "url": "/assets/tailung/sheets/dash.png",
+    "frameCount": 3,
+    "cellW": 157,
+    "cellH": 77,
+    "anchorX": 79,
+    "anchorY": 77,
+    "refHeight": 105
+  },
+  "walk_back": {
+    "url": "/assets/tailung/sheets/walk_back.png",
+    "frameCount": 3,
+    "cellW": 75,
+    "cellH": 92,
+    "anchorX": 43,
+    "anchorY": 92,
+    "refHeight": 105
+  },
+  "jump": {
+    "url": "/assets/tailung/sheets/jump.png",
+    "frameCount": 4,
+    "cellW": 108,
+    "cellH": 106,
+    "anchorX": 52,
+    "anchorY": 106,
+    "refHeight": 105
+  },
+  "double_jump": {
+    "url": "/assets/tailung/sheets/double_jump.png",
+    "frameCount": 2,
+    "cellW": 115,
+    "cellH": 131,
+    "anchorX": 56,
+    "anchorY": 131,
+    "refHeight": 105
+  },
+  "fall": {
+    "url": "/assets/tailung/sheets/fall.png",
+    "frameCount": 3,
+    "cellW": 95,
+    "cellH": 115,
+    "anchorX": 50,
+    "anchorY": 115,
+    "refHeight": 105
+  },
+  "land": {
+    "url": "/assets/tailung/sheets/land.png",
+    "frameCount": 3,
+    "cellW": 116,
+    "cellH": 94,
+    "anchorX": 55,
+    "anchorY": 94,
+    "refHeight": 105
+  },
+  "crouch": {
+    "url": "/assets/tailung/sheets/crouch.png",
+    "frameCount": 2,
+    "cellW": 104,
+    "cellH": 120,
+    "anchorX": 56,
+    "anchorY": 120,
+    "refHeight": 105
+  },
+  "punch": {
+    "url": "/assets/tailung/sheets/punch.png",
+    "frameCount": 4,
+    "cellW": 122,
+    "cellH": 96,
+    "anchorX": 51,
+    "anchorY": 96,
+    "refHeight": 105
+  },
+  "kick": {
+    "url": "/assets/tailung/sheets/kick.png",
+    "frameCount": 4,
+    "cellW": 110,
+    "cellH": 109,
+    "anchorX": 56,
+    "anchorY": 109,
+    "refHeight": 105
+  },
+  "spin_kick": {
+    "url": "/assets/tailung/sheets/spin_kick.png",
+    "frameCount": 4,
+    "cellW": 101,
+    "cellH": 101,
+    "anchorX": 46,
+    "anchorY": 101,
+    "refHeight": 105
+  },
+  "high_claw": {
+    "url": "/assets/tailung/sheets/high_claw.png",
+    "frameCount": 2,
+    "cellW": 133,
+    "cellH": 106,
+    "anchorX": 68,
+    "anchorY": 106,
+    "refHeight": 105
+  },
+  "low_claw": {
+    "url": "/assets/tailung/sheets/low_claw.png",
+    "frameCount": 2,
+    "cellW": 145,
+    "cellH": 106,
+    "anchorX": 59,
+    "anchorY": 106,
+    "refHeight": 105
+  },
+  "fireball_cast": {
+    "url": "/assets/tailung/sheets/fireball_cast.png",
+    "frameCount": 3,
+    "cellW": 191,
+    "cellH": 96,
+    "anchorX": 73,
+    "anchorY": 96,
+    "refHeight": 105
+  },
+  "fireball_orb": {
+    "url": "/assets/tailung/sheets/fireball_orb.png",
+    "frameCount": 1,
+    "cellW": 90,
+    "cellH": 62,
+    "anchorX": 50,
+    "anchorY": 62,
+    "refHeight": 105
+  },
+  "dash_attack": {
+    "url": "/assets/tailung/sheets/dash_attack.png",
+    "frameCount": 1,
+    "cellW": 214,
+    "cellH": 92,
+    "anchorX": 95,
+    "anchorY": 92,
+    "refHeight": 105
+  },
+  "ground_slam": {
+    "url": "/assets/tailung/sheets/ground_slam.png",
+    "frameCount": 3,
+    "cellW": 259,
+    "cellH": 107,
+    "anchorX": 117,
+    "anchorY": 107,
+    "refHeight": 105
+  },
+  "uppercut": {
+    "url": "/assets/tailung/sheets/uppercut.png",
+    "frameCount": 2,
+    "cellW": 118,
+    "cellH": 109,
+    "anchorX": 62,
+    "anchorY": 109,
+    "refHeight": 105
+  },
+  "counter": {
+    "url": "/assets/tailung/sheets/counter.png",
+    "frameCount": 2,
+    "cellW": 116,
+    "cellH": 93,
+    "anchorX": 52,
+    "anchorY": 93,
+    "refHeight": 105
+  },
+  "parry": {
+    "url": "/assets/tailung/sheets/parry.png",
+    "frameCount": 2,
+    "cellW": 96,
+    "cellH": 103,
+    "anchorX": 44,
+    "anchorY": 103,
+    "refHeight": 105
+  },
+  "hit_high": {
+    "url": "/assets/tailung/sheets/hit_high.png",
+    "frameCount": 3,
+    "cellW": 94,
+    "cellH": 94,
+    "anchorX": 47,
+    "anchorY": 94,
+    "refHeight": 105
+  },
+  "hit_low": {
+    "url": "/assets/tailung/sheets/hit_low.png",
+    "frameCount": 3,
+    "cellW": 113,
+    "cellH": 80,
+    "anchorX": 58,
+    "anchorY": 80,
+    "refHeight": 105
+  },
+  "knockdown": {
+    "url": "/assets/tailung/sheets/knockdown.png",
+    "frameCount": 3,
+    "cellW": 114,
+    "cellH": 65,
+    "anchorX": 63,
+    "anchorY": 65,
+    "refHeight": 105
+  },
+  "get_up": {
+    "url": "/assets/tailung/sheets/get_up.png",
+    "frameCount": 2,
+    "cellW": 93,
+    "cellH": 82,
+    "anchorX": 56,
+    "anchorY": 82,
+    "refHeight": 105
+  },
+  "victory_main": {
+    "url": "/assets/tailung/sheets/victory_main.png",
+    "frameCount": 3,
+    "cellW": 118,
+    "cellH": 115,
+    "anchorX": 58,
+    "anchorY": 115,
+    "refHeight": 105
+  },
+  "taunt": {
+    "url": "/assets/tailung/sheets/taunt.png",
+    "frameCount": 3,
+    "cellW": 103,
+    "cellH": 114,
+    "anchorX": 54,
+    "anchorY": 114,
+    "refHeight": 105
+  },
+  "dizzy": {
+    "url": "/assets/tailung/sheets/dizzy.png",
+    "frameCount": 2,
+    "cellW": 89,
+    "cellH": 118,
+    "anchorX": 45,
+    "anchorY": 118,
+    "refHeight": 105
+  },
+  "stunned": {
+    "url": "/assets/tailung/sheets/stunned.png",
+    "frameCount": 2,
+    "cellW": 72,
+    "cellH": 118,
+    "anchorX": 38,
+    "anchorY": 118,
+    "refHeight": 105
+  },
+  "block_high": {
+    "url": "/assets/tailung/sheets/block_high.png",
+    "frameCount": 2,
+    "cellW": 73,
+    "cellH": 101,
+    "anchorX": 35,
+    "anchorY": 101,
+    "refHeight": 105
+  },
+  "block_low": {
+    "url": "/assets/tailung/sheets/block_low.png",
+    "frameCount": 1,
+    "cellW": 76,
+    "cellH": 75,
+    "anchorX": 34,
+    "anchorY": 75,
+    "refHeight": 105
+  },
+  "death": {
+    "url": "/assets/tailung/sheets/death.png",
+    "frameCount": 2,
+    "cellW": 132,
+    "cellH": 55,
+    "anchorX": 68,
+    "anchorY": 55,
+    "refHeight": 105
+  },
+  "fatality_seq": {
+    "url": "/assets/tailung/sheets/fatality_seq.png",
+    "frameCount": 6,
+    "cellW": 288,
+    "cellH": 199,
+    "anchorX": 132,
+    "anchorY": 199,
+    "refHeight": 192
+  },
+  "victory_fx": {
+    "url": "/assets/tailung/sheets/victory_fx.png",
+    "frameCount": 8,
+    "cellW": 207,
+    "cellH": 224,
+    "anchorX": 107,
+    "anchorY": 224,
+    "refHeight": 192
+  },
+  "portrait_select": {
+    "url": "/assets/tailung/sheets/portrait_select.png",
+    "frameCount": 1,
+    "cellW": 271,
+    "cellH": 271,
+    "anchorX": 136,
+    "anchorY": 271,
+    "refHeight": 270
+  },
+  "portrait_small": {
+    "url": "/assets/tailung/sheets/portrait_small.png",
+    "frameCount": 1,
+    "cellW": 241,
+    "cellH": 241,
+    "anchorX": 121,
+    "anchorY": 241,
+    "refHeight": 238
+  },
+  "paw_emblem": {
+    "url": "/assets/tailung/sheets/paw_emblem.png",
+    "frameCount": 1,
+    "cellW": 186,
+    "cellH": 235,
+    "anchorX": 102,
+    "anchorY": 235,
+    "refHeight": 235
+  }
+}

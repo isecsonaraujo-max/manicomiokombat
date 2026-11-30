@@ -1,0 +1,245 @@
+{
+  "idle": {
+    "url": "/assets/lucario/sheets/idle.png",
+    "frameCount": 6,
+    "cellW": 80,
+    "cellH": 120,
+    "anchorX": 40,
+    "anchorY": 120,
+    "refHeight": 120
+  },
+  "walk_fwd": {
+    "url": "/assets/lucario/sheets/walk_fwd.png",
+    "frameCount": 5,
+    "cellW": 82,
+    "cellH": 124,
+    "anchorX": 43,
+    "anchorY": 124,
+    "refHeight": 120
+  },
+  "walk_back": {
+    "url": "/assets/lucario/sheets/walk_back.png",
+    "frameCount": 4,
+    "cellW": 82,
+    "cellH": 124,
+    "anchorX": 43,
+    "anchorY": 124,
+    "refHeight": 120
+  },
+  "run": {
+    "url": "/assets/lucario/sheets/run.png",
+    "frameCount": 5,
+    "cellW": 110,
+    "cellH": 118,
+    "anchorX": 53,
+    "anchorY": 118,
+    "refHeight": 120
+  },
+  "jump": {
+    "url": "/assets/lucario/sheets/jump.png",
+    "frameCount": 6,
+    "cellW": 102,
+    "cellH": 116,
+    "anchorX": 47,
+    "anchorY": 116,
+    "refHeight": 120
+  },
+  "crouch": {
+    "url": "/assets/lucario/sheets/crouch.png",
+    "frameCount": 1,
+    "cellW": 77,
+    "cellH": 76,
+    "anchorX": 43,
+    "anchorY": 76,
+    "refHeight": 120
+  },
+  "fall": {
+    "url": "/assets/lucario/sheets/fall.png",
+    "frameCount": 4,
+    "cellW": 74,
+    "cellH": 109,
+    "anchorX": 36,
+    "anchorY": 109,
+    "refHeight": 120
+  },
+  "block": {
+    "url": "/assets/lucario/sheets/block.png",
+    "frameCount": 3,
+    "cellW": 87,
+    "cellH": 116,
+    "anchorX": 44,
+    "anchorY": 116,
+    "refHeight": 120
+  },
+  "dodge": {
+    "url": "/assets/lucario/sheets/dodge.png",
+    "frameCount": 3,
+    "cellW": 107,
+    "cellH": 81,
+    "anchorX": 49,
+    "anchorY": 81,
+    "refHeight": 120
+  },
+  "light_attack": {
+    "url": "/assets/lucario/sheets/light_attack.png",
+    "frameCount": 6,
+    "cellW": 90,
+    "cellH": 103,
+    "anchorX": 37,
+    "anchorY": 103,
+    "refHeight": 120
+  },
+  "medium_attack": {
+    "url": "/assets/lucario/sheets/medium_attack.png",
+    "frameCount": 4,
+    "cellW": 138,
+    "cellH": 108,
+    "anchorX": 47,
+    "anchorY": 108,
+    "refHeight": 120
+  },
+  "heavy_attack": {
+    "url": "/assets/lucario/sheets/heavy_attack.png",
+    "frameCount": 4,
+    "cellW": 147,
+    "cellH": 105,
+    "anchorX": 54,
+    "anchorY": 105,
+    "refHeight": 120
+  },
+  "light_kick": {
+    "url": "/assets/lucario/sheets/light_kick.png",
+    "frameCount": 4,
+    "cellW": 88,
+    "cellH": 102,
+    "anchorX": 38,
+    "anchorY": 102,
+    "refHeight": 120
+  },
+  "medium_kick": {
+    "url": "/assets/lucario/sheets/medium_kick.png",
+    "frameCount": 3,
+    "cellW": 150,
+    "cellH": 103,
+    "anchorX": 80,
+    "anchorY": 103,
+    "refHeight": 120
+  },
+  "heavy_kick": {
+    "url": "/assets/lucario/sheets/heavy_kick.png",
+    "frameCount": 3,
+    "cellW": 173,
+    "cellH": 100,
+    "anchorX": 66,
+    "anchorY": 100,
+    "refHeight": 120
+  },
+  "air_attack": {
+    "url": "/assets/lucario/sheets/air_attack.png",
+    "frameCount": 4,
+    "cellW": 79,
+    "cellH": 91,
+    "anchorX": 43,
+    "anchorY": 91,
+    "refHeight": 120
+  },
+  "special1_cast": {
+    "url": "/assets/lucario/sheets/special1_cast.png",
+    "frameCount": 3,
+    "cellW": 96,
+    "cellH": 98,
+    "anchorX": 45,
+    "anchorY": 95,
+    "refHeight": 120
+  },
+  "aura_beam": {
+    "url": "/assets/lucario/sheets/aura_beam.png",
+    "frameCount": 1,
+    "cellW": 155,
+    "cellH": 68,
+    "anchorX": 78,
+    "anchorY": 34,
+    "refHeight": 120
+  },
+  "aura_orb": {
+    "url": "/assets/lucario/sheets/aura_orb.png",
+    "frameCount": 1,
+    "cellW": 127,
+    "cellH": 55,
+    "anchorX": 64,
+    "anchorY": 28,
+    "refHeight": 120
+  },
+  "special2_dash": {
+    "url": "/assets/lucario/sheets/special2_dash.png",
+    "frameCount": 4,
+    "cellW": 201,
+    "cellH": 114,
+    "anchorX": 89,
+    "anchorY": 98,
+    "refHeight": 120
+  },
+  "special3_pulse": {
+    "url": "/assets/lucario/sheets/special3_pulse.png",
+    "frameCount": 3,
+    "cellW": 170,
+    "cellH": 104,
+    "anchorX": 47,
+    "anchorY": 102,
+    "refHeight": 120
+  },
+  "super_move": {
+    "url": "/assets/lucario/sheets/super_move.png",
+    "frameCount": 6,
+    "cellW": 112,
+    "cellH": 95,
+    "anchorX": 54,
+    "anchorY": 92,
+    "refHeight": 120
+  },
+  "fatality": {
+    "url": "/assets/lucario/sheets/fatality.png",
+    "frameCount": 4,
+    "cellW": 226,
+    "cellH": 97,
+    "anchorX": 66,
+    "anchorY": 97,
+    "refHeight": 120
+  },
+  "win_pose": {
+    "url": "/assets/lucario/sheets/win_pose.png",
+    "frameCount": 3,
+    "cellW": 100,
+    "cellH": 111,
+    "anchorX": 50,
+    "anchorY": 111,
+    "refHeight": 120
+  },
+  "portrait": {
+    "url": "/assets/lucario/sheets/portrait.png",
+    "frameCount": 1,
+    "cellW": 155,
+    "cellH": 114,
+    "anchorX": 77,
+    "anchorY": 114,
+    "refHeight": 120
+  },
+  "intro": {
+    "url": "/assets/lucario/sheets/intro.png",
+    "frameCount": 3,
+    "cellW": 157,
+    "cellH": 109,
+    "anchorX": 77,
+    "anchorY": 107,
+    "refHeight": 120
+  },
+  "win_extra": {
+    "url": "/assets/lucario/sheets/win_extra.png",
+    "frameCount": 4,
+    "cellW": 120,
+    "cellH": 116,
+    "anchorX": 62,
+    "anchorY": 109,
+    "refHeight": 120
+  }
+}

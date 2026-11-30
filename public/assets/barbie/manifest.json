@@ -1,0 +1,239 @@
+{
+  "refHeight": 142,
+  "sheets": {
+    "idle": {
+      "key": "idle",
+      "url": "/assets/barbie/sheets/idle.png",
+      "frameCount": 6,
+      "cellW": 74,
+      "cellH": 154,
+      "anchorX": 37,
+      "anchorY": 151
+    },
+    "walk_fwd": {
+      "key": "walk_fwd",
+      "url": "/assets/barbie/sheets/walk_fwd.png",
+      "frameCount": 6,
+      "cellW": 71,
+      "cellH": 138,
+      "anchorX": 39,
+      "anchorY": 134
+    },
+    "walk_back": {
+      "key": "walk_back",
+      "url": "/assets/barbie/sheets/walk_back.png",
+      "frameCount": 5,
+      "cellW": 69,
+      "cellH": 138,
+      "anchorX": 39,
+      "anchorY": 134
+    },
+    "run": {
+      "key": "run",
+      "url": "/assets/barbie/sheets/run.png",
+      "frameCount": 5,
+      "cellW": 111,
+      "cellH": 133,
+      "anchorX": 57,
+      "anchorY": 130
+    },
+    "jump": {
+      "key": "jump",
+      "url": "/assets/barbie/sheets/jump.png",
+      "frameCount": 6,
+      "cellW": 106,
+      "cellH": 134,
+      "anchorX": 57,
+      "anchorY": 130
+    },
+    "fall": {
+      "key": "fall",
+      "url": "/assets/barbie/sheets/fall.png",
+      "frameCount": 4,
+      "cellW": 89,
+      "cellH": 141,
+      "anchorX": 43,
+      "anchorY": 132
+    },
+    "block": {
+      "key": "block",
+      "url": "/assets/barbie/sheets/block.png",
+      "frameCount": 3,
+      "cellW": 94,
+      "cellH": 127,
+      "anchorX": 42,
+      "anchorY": 123
+    },
+    "dodge": {
+      "key": "dodge",
+      "url": "/assets/barbie/sheets/dodge.png",
+      "frameCount": 3,
+      "cellW": 87,
+      "cellH": 120,
+      "anchorX": 45,
+      "anchorY": 116
+    },
+    "light_attack": {
+      "key": "light_attack",
+      "url": "/assets/barbie/sheets/light_attack.png",
+      "frameCount": 6,
+      "cellW": 90,
+      "cellH": 124,
+      "anchorX": 35,
+      "anchorY": 115
+    },
+    "medium_attack": {
+      "key": "medium_attack",
+      "url": "/assets/barbie/sheets/medium_attack.png",
+      "frameCount": 4,
+      "cellW": 122,
+      "cellH": 133,
+      "anchorX": 39,
+      "anchorY": 127
+    },
+    "heavy_attack": {
+      "key": "heavy_attack",
+      "url": "/assets/barbie/sheets/heavy_attack.png",
+      "frameCount": 4,
+      "cellW": 149,
+      "cellH": 124,
+      "anchorX": 78,
+      "anchorY": 115
+    },
+    "light_kick": {
+      "key": "light_kick",
+      "url": "/assets/barbie/sheets/light_kick.png",
+      "frameCount": 4,
+      "cellW": 85,
+      "cellH": 116,
+      "anchorX": 36,
+      "anchorY": 107
+    },
+    "medium_kick": {
+      "key": "medium_kick",
+      "url": "/assets/barbie/sheets/medium_kick.png",
+      "frameCount": 3,
+      "cellW": 133,
+      "cellH": 130,
+      "anchorX": 44,
+      "anchorY": 127
+    },
+    "heavy_kick": {
+      "key": "heavy_kick",
+      "url": "/assets/barbie/sheets/heavy_kick.png",
+      "frameCount": 3,
+      "cellW": 151,
+      "cellH": 129,
+      "anchorX": 56,
+      "anchorY": 126
+    },
+    "air_attack": {
+      "key": "air_attack",
+      "url": "/assets/barbie/sheets/air_attack.png",
+      "frameCount": 4,
+      "cellW": 93,
+      "cellH": 107,
+      "anchorX": 48,
+      "anchorY": 102
+    },
+    "special1_cast": {
+      "key": "special1_cast",
+      "url": "/assets/barbie/sheets/special1_cast.png",
+      "frameCount": 3,
+      "cellW": 94,
+      "cellH": 104,
+      "anchorX": 36,
+      "anchorY": 95
+    },
+    "star_beam": {
+      "key": "star_beam",
+      "url": "/assets/barbie/sheets/star_beam.png",
+      "frameCount": 1,
+      "cellW": 294,
+      "cellH": 77,
+      "anchorX": 147,
+      "anchorY": 39
+    },
+    "special2_cast": {
+      "key": "special2_cast",
+      "url": "/assets/barbie/sheets/special2_cast.png",
+      "frameCount": 2,
+      "cellW": 108,
+      "cellH": 102,
+      "anchorX": 42,
+      "anchorY": 96
+    },
+    "heart_blast": {
+      "key": "heart_blast",
+      "url": "/assets/barbie/sheets/heart_blast.png",
+      "frameCount": 1,
+      "cellW": 266,
+      "cellH": 99,
+      "anchorX": 133,
+      "anchorY": 50
+    },
+    "special3_cast": {
+      "key": "special3_cast",
+      "url": "/assets/barbie/sheets/special3_cast.png",
+      "frameCount": 2,
+      "cellW": 113,
+      "cellH": 103,
+      "anchorX": 52,
+      "anchorY": 99
+    },
+    "pink_beam": {
+      "key": "pink_beam",
+      "url": "/assets/barbie/sheets/pink_beam.png",
+      "frameCount": 1,
+      "cellW": 214,
+      "cellH": 102,
+      "anchorX": 107,
+      "anchorY": 51
+    },
+    "super_move": {
+      "key": "super_move",
+      "url": "/assets/barbie/sheets/super_move.png",
+      "frameCount": 6,
+      "cellW": 141,
+      "cellH": 128,
+      "anchorX": 70,
+      "anchorY": 117
+    },
+    "fatality": {
+      "key": "fatality",
+      "url": "/assets/barbie/sheets/fatality.png",
+      "frameCount": 4,
+      "cellW": 332,
+      "cellH": 132,
+      "anchorX": 62,
+      "anchorY": 126
+    },
+    "win_pose": {
+      "key": "win_pose",
+      "url": "/assets/barbie/sheets/win_pose.png",
+      "frameCount": 4,
+      "cellW": 89,
+      "cellH": 123,
+      "anchorX": 41,
+      "anchorY": 120
+    },
+    "intro": {
+      "key": "intro",
+      "url": "/assets/barbie/sheets/intro.png",
+      "frameCount": 4,
+      "cellW": 149,
+      "cellH": 181,
+      "anchorX": 63,
+      "anchorY": 177
+    },
+    "win_extra": {
+      "key": "win_extra",
+      "url": "/assets/barbie/sheets/win_extra.png",
+      "frameCount": 4,
+      "cellW": 130,
+      "cellH": 176,
+      "anchorX": 50,
+      "anchorY": 172
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "refHeight": 158,
+  "sheets": {
+    "idle": {
+      "key": "idle",
+      "url": "/assets/jotaro/sheets/idle.png",
+      "frameCount": 3,
+      "cellW": 119,
+      "cellH": 168,
+      "anchorX": 61,
+      "anchorY": 163
+    },
+    "walk_fwd": {
+      "key": "walk_fwd",
+      "url": "/assets/jotaro/sheets/walk_fwd.png",
+      "frameCount": 4,
+      "cellW": 124,
+      "cellH": 169,
+      "anchorX": 61,
+      "anchorY": 164
+    },
+    "walk_back": {
+      "key": "walk_back",
+      "url": "/assets/jotaro/sheets/walk_back.png",
+      "frameCount": 3,
+      "cellW": 138,
+      "cellH": 172,
+      "anchorX": 67,
+      "anchorY": 167
+    },
+    "block": {
+      "key": "block",
+      "url": "/assets/jotaro/sheets/block.png",
+      "frameCount": 2,
+      "cellW": 127,
+      "cellH": 176,
+      "anchorX": 65,
+      "anchorY": 171
+    },
+    "crouch": {
+      "key": "crouch",
+      "url": "/assets/jotaro/sheets/crouch.png",
+      "frameCount": 3,
+      "cellW": 92,
+      "cellH": 104,
+      "anchorX": 47,
+      "anchorY": 99
+    },
+    "jump": {
+      "key": "jump",
+      "url": "/assets/jotaro/sheets/jump.png",
+      "frameCount": 3,
+      "cellW": 136,
+      "cellH": 155,
+      "anchorX": 60,
+      "anchorY": 150
+    },
+    "run": {
+      "key": "run",
+      "url": "/assets/jotaro/sheets/run.png",
+      "frameCount": 3,
+      "cellW": 165,
+      "cellH": 149,
+      "anchorX": 77,
+      "anchorY": 144
+    },
+    "dodge": {
+      "key": "dodge",
+      "url": "/assets/jotaro/sheets/dodge.png",
+      "frameCount": 2,
+      "cellW": 144,
+      "cellH": 136,
+      "anchorX": 50,
+      "anchorY": 131
+    },
+    "light_punch": {
+      "key": "light_punch",
+      "url": "/assets/jotaro/sheets/light_punch.png",
+      "frameCount": 2,
+      "cellW": 167,
+      "cellH": 151,
+      "anchorX": 86,
+      "anchorY": 146
+    },
+    "light_kick": {
+      "key": "light_kick",
+      "url": "/assets/jotaro/sheets/light_kick.png",
+      "frameCount": 3,
+      "cellW": 155,
+      "cellH": 168,
+      "anchorX": 85,
+      "anchorY": 161
+    },
+    "heavy_kick": {
+      "key": "heavy_kick",
+      "url": "/assets/jotaro/sheets/heavy_kick.png",
+      "frameCount": 1,
+      "cellW": 235,
+      "cellH": 162,
+      "anchorX": 129,
+      "anchorY": 157
+    },
+    "air_kick": {
+      "key": "air_kick",
+      "url": "/assets/jotaro/sheets/air_kick.png",
+      "frameCount": 1,
+      "cellW": 157,
+      "cellH": 157,
+      "anchorX": 82,
+      "anchorY": 152
+    },
+    "sweep": {
+      "key": "sweep",
+      "url": "/assets/jotaro/sheets/sweep.png",
+      "frameCount": 2,
+      "cellW": 152,
+      "cellH": 168,
+      "anchorX": 77,
+      "anchorY": 163
+    },
+    "stand_punch": {
+      "key": "stand_punch",
+      "url": "/assets/jotaro/sheets/stand_punch.png",
+      "frameCount": 4,
+      "cellW": 162,
+      "cellH": 151,
+      "anchorX": 86,
+      "anchorY": 146
+    },
+    "ora_barrage": {
+      "key": "ora_barrage",
+      "url": "/assets/jotaro/sheets/ora_barrage.png",
+      "frameCount": 2,
+      "cellW": 207,
+      "cellH": 181,
+      "anchorX": 93,
+      "anchorY": 153
+    },
+    "stand_rush": {
+      "key": "stand_rush",
+      "url": "/assets/jotaro/sheets/stand_rush.png",
+      "frameCount": 1,
+      "cellW": 204,
+      "cellH": 165,
+      "anchorX": 137,
+      "anchorY": 160
+    },
+    "star_finger": {
+      "key": "star_finger",
+      "url": "/assets/jotaro/sheets/star_finger.png",
+      "frameCount": 1,
+      "cellW": 204,
+      "cellH": 165,
+      "anchorX": 96,
+      "anchorY": 160
+    },
+    "ora_beam": {
+      "key": "ora_beam",
+      "url": "/assets/jotaro/sheets/ora_beam.png",
+      "frameCount": 1,
+      "cellW": 255,
+      "cellH": 132,
+      "anchorX": 126,
+      "anchorY": 66
+    },
+    "heavy_punch": {
+      "key": "heavy_punch",
+      "url": "/assets/jotaro/sheets/heavy_punch.png",
+      "frameCount": 2,
+      "cellW": 181,
+      "cellH": 178,
+      "anchorX": 77,
+      "anchorY": 173
+    },
+    "uppercut": {
+      "key": "uppercut",
+      "url": "/assets/jotaro/sheets/uppercut.png",
+      "frameCount": 2,
+      "cellW": 193,
+      "cellH": 183,
+      "anchorX": 119,
+      "anchorY": 178
+    },
+    "stand_slam": {
+      "key": "stand_slam",
+      "url": "/assets/jotaro/sheets/stand_slam.png",
+      "frameCount": 1,
+      "cellW": 125,
+      "cellH": 175,
+      "anchorX": 66,
+      "anchorY": 170
+    },
+    "fatality": {
+      "key": "fatality",
+      "url": "/assets/jotaro/sheets/fatality.png",
+      "frameCount": 1,
+      "cellW": 359,
+      "cellH": 170,
+      "anchorX": 133,
+      "anchorY": 165
+    },
+    "taunt": {
+      "key": "taunt",
+      "url": "/assets/jotaro/sheets/taunt.png",
+      "frameCount": 1,
+      "cellW": 129,
+      "cellH": 184,
+      "anchorX": 61,
+      "anchorY": 179
+    },
+    "time_stop": {
+      "key": "time_stop",
+      "url": "/assets/jotaro/sheets/time_stop.png",
+      "frameCount": 1,
+      "cellW": 247,
+      "cellH": 188,
+      "anchorX": 116,
+      "anchorY": 183
+    },
+    "victory": {
+      "key": "victory",
+      "url": "/assets/jotaro/sheets/victory.png",
+      "frameCount": 3,
+      "cellW": 175,
+      "cellH": 184,
+      "anchorX": 107,
+      "anchorY": 179
+    },
+    "intro": {
+      "key": "intro",
+      "url": "/assets/jotaro/sheets/intro.png",
+      "frameCount": 3,
+      "cellW": 138,
+      "cellH": 184,
+      "anchorX": 70,
+      "anchorY": 179
+    },
+    "hitstun": {
+      "key": "hitstun",
+      "url": "/assets/jotaro/sheets/hitstun.png",
+      "frameCount": 2,
+      "cellW": 132,
+      "cellH": 140,
+      "anchorX": 67,
+      "anchorY": 135
+    },
+    "launched": {
+      "key": "launched",
+      "url": "/assets/jotaro/sheets/launched.png",
+      "frameCount": 1,
+      "cellW": 148,
+      "cellH": 175,
+      "anchorX": 79,
+      "anchorY": 171
+    },
+    "knockdown": {
+      "key": "knockdown",
+      "url": "/assets/jotaro/sheets/knockdown.png",
+      "frameCount": 1,
+      "cellW": 181,
+      "cellH": 98,
+      "anchorX": 85,
+      "anchorY": 93
+    },
+    "wakeup": {
+      "key": "wakeup",
+      "url": "/assets/jotaro/sheets/wakeup.png",
+      "frameCount": 1,
+      "cellW": 133,
+      "cellH": 138,
+      "anchorX": 69,
+      "anchorY": 133
+    }
+  }
+}

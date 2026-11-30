@@ -1,0 +1,6 @@
+{
+  "name": "Templo Sombrio: Duelo Arcade 2D",
+  "description": "Jogo de luta arcade 2D local para 2 jogadores inspirado nos clássicos dos anos 90, com Canvas 2D e áudio procedural Web Audio API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
