@@ -494,6 +494,127 @@ export class ArcadeAudio {
     osc.stop(now + 0.14);
   }
 
+  public playKeyboardNote(heavy = false, step = 0): void {
+    const ctx = this.ensureReady();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const scale = [261.63, 311.13, 392.0, 466.16, 523.25, 622.25, 783.99];
+    const base = scale[((step % scale.length) + scale.length) % scale.length];
+    const chord = heavy ? [base, base * 1.25, base * 1.5, base * 2] : [base, base * 1.5];
+
+    chord.forEach((freq, idx) => {
+      const t = now + idx * 0.018;
+      const osc = ctx.createOscillator();
+      osc.type = idx === 0 ? 'triangle' : 'sawtooth';
+      osc.frequency.setValueAtTime(freq, t);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(heavy ? 3200 : 2400, t);
+      filter.frequency.exponentialRampToValueAtTime(620, t + (heavy ? 0.28 : 0.16));
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(heavy ? 0.13 : 0.11, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, t + (heavy ? 0.3 : 0.18));
+
+      osc.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.32);
+    });
+  }
+
+  public playKeyboardWave(): void {
+    const ctx = this.ensureReady();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const notes = [392.0, 493.88, 587.33, 783.99];
+    notes.forEach((freq, i) => {
+      const t = now + i * 0.032;
+      const osc = ctx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.06, t + 0.22);
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(3600, t);
+      lp.frequency.exponentialRampToValueAtTime(750, t + 0.26);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.11, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.27);
+
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.28);
+    });
+  }
+
+  public playKeyboardBassDrop(): void {
+    const ctx = this.ensureReady();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const sub = ctx.createOscillator();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(140, now);
+    sub.frequency.exponentialRampToValueAtTime(34, now + 0.42);
+    const subG = ctx.createGain();
+    subG.gain.setValueAtTime(0.45, now);
+    subG.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+    sub.connect(subG);
+    subG.connect(ctx.destination);
+    sub.start(now);
+    sub.stop(now + 0.48);
+
+    [196.0, 293.66, 392.0].forEach((freq) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2200, now);
+      filter.frequency.exponentialRampToValueAtTime(280, now + 0.36);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.12, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    });
+  }
+
+  public playKeyboardSymphony(): void {
+    const ctx = this.ensureReady();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const arp = [261.63, 329.63, 392.0, 523.25, 659.25, 783.99, 1046.5];
+    arp.forEach((freq, idx) => {
+      const t = now + idx * 0.042;
+      const osc = ctx.createOscillator();
+      osc.type = idx % 2 === 0 ? 'triangle' : 'sawtooth';
+      osc.frequency.setValueAtTime(freq, t);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(3800, t);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.11, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.36);
+    });
+  }
+
   public playAnnounce(kind: 'round' | 'fight' | 'finish' | 'win'): void {
     const ctx = this.ensureReady();
     if (!ctx) return;

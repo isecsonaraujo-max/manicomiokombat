@@ -18,124 +18,60 @@ interface CharacterSelectScreenProps {
   onStartMatch: (p1: FighterId, p2: FighterId, stageSelection: StageSelection) => void;
 }
 
+type RosterAccent =
+  | 'fire'
+  | 'ice'
+  | 'ki'
+  | 'crimson'
+  | 'rat'
+  | 'aura'
+  | 'stand'
+  | 'pink'
+  | 'sus'
+  | 'blood'
+  | 'brazil'
+  | 'synth'
+  | 'locked';
+
 interface RosterSlot {
   index: number;
   fighterId: FighterId | null;
   name: string;
   subtitle: string;
-  accent: 'fire' | 'ice' | 'ki' | 'crimson' | 'rat' | 'aura' | 'stand' | 'pink' | 'sus' | 'blood' | 'brazil' | 'locked';
+  accent: RosterAccent;
   silhouetteVariant: number;
 }
 
+const ROSTER_ENTRIES: Array<{
+  fighterId: FighterId;
+  name: string;
+  subtitle: string;
+  accent: RosterAccent;
+}> = [
+  { fighterId: 'kazan', name: 'SCORPION', subtitle: 'Ninja do Fogo', accent: 'fire' },
+  { fighterId: 'subzerox', name: 'SUB-ZERO', subtitle: 'Ninja do Gelo', accent: 'ice' },
+  { fighterId: 'goku', name: 'GOKU', subtitle: 'Guerreiro Saiyajin', accent: 'ki' },
+  { fighterId: 'kratos', name: 'KRATOS', subtitle: 'Fantasma de Esparta', accent: 'crimson' },
+  { fighterId: 'mc_ratao', name: 'MC RATÃO', subtitle: 'Rei do Beco', accent: 'rat' },
+  { fighterId: 'lucario', name: 'LUCARIO', subtitle: 'Guardião da Aura', accent: 'aura' },
+  { fighterId: 'jotaro', name: 'JOTARO', subtitle: 'Estrela de Platina', accent: 'stand' },
+  { fighterId: 'barbie', name: 'BARBIE', subtitle: 'Poder Rosa', accent: 'pink' },
+  { fighterId: 'ze_gotinha', name: 'ZÉ GOTINHA', subtitle: 'Guardião do SUS', accent: 'sus' },
+  { fighterId: 'ghostface', name: 'GHOST FACE', subtitle: 'Lâmina da Noite', accent: 'blood' },
+  { fighterId: 'arrogante', name: 'ARROGANTE', subtitle: 'Camisa 10', accent: 'brazil' },
+  { fighterId: 'xandynho', name: 'XANDYNHO', subtitle: 'Mestre do Teclado', accent: 'synth' },
+];
+
 const ROSTER_SLOTS: RosterSlot[] = Array.from({ length: 24 }, (_, index) => {
-  if (index === 0) {
+  const entry = ROSTER_ENTRIES[index];
+  if (entry) {
     return {
       index,
-      fighterId: 'kazan',
-      name: 'SCORPION',
-      subtitle: 'Ninja do Fogo',
-      accent: 'fire',
-      silhouetteVariant: 0,
-    };
-  }
-  if (index === 1) {
-    return {
-      index,
-      fighterId: 'subzerox',
-      name: 'SUB-ZERO',
-      subtitle: 'Ninja do Gelo',
-      accent: 'ice',
-      silhouetteVariant: 1,
-    };
-  }
-  if (index === 2) {
-    return {
-      index,
-      fighterId: 'goku',
-      name: 'GOKU',
-      subtitle: 'Guerreiro Saiyajin',
-      accent: 'ki',
-      silhouetteVariant: 2,
-    };
-  }
-  if (index === 3) {
-    return {
-      index,
-      fighterId: 'kratos',
-      name: 'KRATOS',
-      subtitle: 'Fantasma de Esparta',
-      accent: 'crimson',
-      silhouetteVariant: 3,
-    };
-  }
-  if (index === 4) {
-    return {
-      index,
-      fighterId: 'mc_ratao',
-      name: 'MC RATÃO',
-      subtitle: 'Rei do Beco',
-      accent: 'rat',
-      silhouetteVariant: 0,
-    };
-  }
-  if (index === 5) {
-    return {
-      index,
-      fighterId: 'lucario',
-      name: 'LUCARIO',
-      subtitle: 'Guardião da Aura',
-      accent: 'aura',
-      silhouetteVariant: 1,
-    };
-  }
-  if (index === 6) {
-    return {
-      index,
-      fighterId: 'jotaro',
-      name: 'JOTARO',
-      subtitle: 'Estrela de Platina',
-      accent: 'stand',
-      silhouetteVariant: 2,
-    };
-  }
-  if (index === 7) {
-    return {
-      index,
-      fighterId: 'barbie',
-      name: 'BARBIE',
-      subtitle: 'Poder Rosa',
-      accent: 'pink',
-      silhouetteVariant: 3,
-    };
-  }
-  if (index === 8) {
-    return {
-      index,
-      fighterId: 'ze_gotinha',
-      name: 'ZÉ GOTINHA',
-      subtitle: 'Guardião do SUS',
-      accent: 'sus',
-      silhouetteVariant: 0,
-    };
-  }
-  if (index === 9) {
-    return {
-      index,
-      fighterId: 'ghostface',
-      name: 'GHOST FACE',
-      subtitle: 'Lâmina da Noite',
-      accent: 'blood',
-      silhouetteVariant: 1,
-    };
-  }
-  if (index === 10) {
-    return {
-      index,
-      fighterId: 'arrogante',
-      name: 'ARROGANTE',
-      subtitle: 'Camisa 10',
-      accent: 'brazil',
-      silhouetteVariant: 2,
+      fighterId: entry.fighterId,
+      name: entry.name,
+      subtitle: entry.subtitle,
+      accent: entry.accent,
+      silhouetteVariant: index % 4,
     };
   }
   return {
@@ -148,19 +84,70 @@ const ROSTER_SLOTS: RosterSlot[] = Array.from({ length: 24 }, (_, index) => {
   };
 });
 
-const PLAYABLE_IDS: FighterId[] = [
-  'kazan',
-  'subzerox',
-  'goku',
-  'kratos',
-  'mc_ratao',
-  'lucario',
-  'jotaro',
-  'barbie',
-  'ze_gotinha',
-  'ghostface',
-  'arrogante',
-];
+const PLAYABLE_IDS: FighterId[] = ROSTER_ENTRIES.map((e) => e.fighterId);
+
+const FIGHTER_SLOT_INDEX: Record<FighterId, number> = ROSTER_ENTRIES.reduce(
+  (acc, entry, idx) => {
+    acc[entry.fighterId] = idx;
+    return acc;
+  },
+  {} as Record<FighterId, number>
+);
+
+const FIGHTER_LABELS: Record<FighterId, string> = ROSTER_ENTRIES.reduce(
+  (acc, entry) => {
+    acc[entry.fighterId] = entry.name;
+    return acc;
+  },
+  {} as Record<FighterId, string>
+);
+
+const FIGHTER_STATS: Record<FighterId, { force: number; speed: number; defense: number }> = {
+  kazan: { force: 84, speed: 82, defense: 78 },
+  subzerox: { force: 82, speed: 80, defense: 84 },
+  goku: { force: 90, speed: 92, defense: 78 },
+  kratos: { force: 94, speed: 76, defense: 88 },
+  mc_ratao: { force: 85, speed: 86, defense: 77 },
+  lucario: { force: 82, speed: 91, defense: 79 },
+  jotaro: { force: 91, speed: 84, defense: 83 },
+  barbie: { force: 76, speed: 94, defense: 78 },
+  ze_gotinha: { force: 80, speed: 83, defense: 89 },
+  ghostface: { force: 84, speed: 90, defense: 74 },
+  arrogante: { force: 82, speed: 93, defense: 76 },
+  xandynho: { force: 84, speed: 88, defense: 79 },
+};
+
+const ACCENT_BORDER_CLASS: Record<RosterAccent, string> = {
+  fire: 'border-orange-500/50 hover:border-orange-400',
+  ice: 'border-sky-500/50 hover:border-sky-400',
+  ki: 'border-orange-400/55 hover:border-cyan-300',
+  crimson: 'border-red-500/60 hover:border-orange-400',
+  rat: 'border-purple-500/60 hover:border-amber-400',
+  aura: 'border-blue-500/60 hover:border-cyan-300',
+  stand: 'border-violet-500/65 hover:border-amber-300',
+  pink: 'border-pink-500/65 hover:border-pink-300',
+  sus: 'border-sky-400/70 hover:border-cyan-200',
+  blood: 'border-red-600/75 hover:border-rose-400',
+  brazil: 'border-yellow-400/75 hover:border-emerald-300',
+  synth: 'border-cyan-400/75 hover:border-violet-300',
+  locked: 'border-stone-700/75 hover:border-orange-500/75',
+};
+
+const ACCENT_GLOW_BG: Record<RosterAccent, string> = {
+  fire: 'radial-gradient(circle at 50% 65%, rgba(249,115,22,0.38), transparent 75%)',
+  ice: 'radial-gradient(circle at 50% 65%, rgba(56,189,248,0.38), transparent 75%)',
+  ki: 'radial-gradient(circle at 50% 65%, rgba(56,189,248,0.4), rgba(251,146,60,0.22) 55%, transparent 78%)',
+  crimson: 'radial-gradient(circle at 50% 65%, rgba(220,38,38,0.44), rgba(249,115,22,0.2) 55%, transparent 78%)',
+  rat: 'radial-gradient(circle at 50% 65%, rgba(168,85,247,0.45), rgba(250,204,21,0.22) 55%, transparent 78%)',
+  aura: 'radial-gradient(circle at 50% 65%, rgba(37,99,235,0.45), rgba(56,189,248,0.24) 55%, transparent 78%)',
+  stand: 'radial-gradient(circle at 50% 65%, rgba(139,92,246,0.45), rgba(250,204,21,0.22) 55%, transparent 78%)',
+  pink: 'radial-gradient(circle at 50% 65%, rgba(236,72,153,0.45), rgba(244,114,182,0.22) 55%, transparent 78%)',
+  sus: 'radial-gradient(circle at 50% 65%, rgba(56,189,248,0.48), rgba(224,242,254,0.22) 55%, transparent 78%)',
+  blood: 'radial-gradient(circle at 50% 65%, rgba(220,38,38,0.48), rgba(15,23,42,0.45) 58%, transparent 80%)',
+  brazil: 'radial-gradient(circle at 50% 65%, rgba(250,204,21,0.46), rgba(34,197,94,0.28) 55%, transparent 78%)',
+  synth: 'radial-gradient(circle at 50% 65%, rgba(56,189,248,0.48), rgba(168,85,247,0.28) 55%, transparent 78%)',
+  locked: 'radial-gradient(circle at 50% 65%, rgba(100,116,139,0.2), transparent 75%)',
+};
 
 const DIFFICULTY_OPTIONS: Array<{ id: AiDifficulty; label: string }> = [
   { id: 'easy', label: 'Fácil' },
@@ -225,24 +212,31 @@ function FighterPortraitCanvas({
   engine,
   fighterId,
   facing,
+  animated = false,
   className,
 }: {
   engine: FightingGameEngine | null;
   fighterId: FighterId;
   facing: 1 | -1;
+  animated?: boolean;
   className?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     let rafId = 0;
-    const draw = () => {
+    let cancelled = false;
+    const startMs = performance.now();
+
+    const draw = (now: number) => {
+      if (cancelled) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      const frame = engine?.getFighterPreviewFrame(fighterId) ?? null;
+      const animTick = animated ? ((now - startMs) / 1000) * 60 : 0;
+      const frame = engine?.getFighterPreviewFrame(fighterId, animTick) ?? null;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       if (!frame) {
@@ -274,13 +268,18 @@ function FighterPortraitCanvas({
         dh
       );
       ctx.restore();
+
+      if (animated) {
+        rafId = requestAnimationFrame(draw);
+      }
     };
 
-    draw();
+    rafId = requestAnimationFrame(draw);
     return () => {
+      cancelled = true;
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [engine, fighterId, facing]);
+  }, [engine, fighterId, facing, animated]);
 
   return (
     <canvas
@@ -289,6 +288,47 @@ function FighterPortraitCanvas({
       height={260}
       className={className}
     />
+  );
+}
+
+function FighterStatBars({
+  fighterId,
+  accentColor,
+}: {
+  fighterId: FighterId;
+  accentColor: 'orange' | 'sky';
+}) {
+  const stats = FIGHTER_STATS[fighterId];
+  const barFill =
+    accentColor === 'orange'
+      ? 'bg-gradient-to-r from-amber-500 to-orange-400'
+      : 'bg-gradient-to-r from-cyan-500 to-sky-300';
+
+  const rows: Array<{ label: string; value: number }> = [
+    { label: 'FORÇA', value: stats.force },
+    { label: 'VELOC.', value: stats.speed },
+    { label: 'RESIST.', value: stats.defense },
+  ];
+
+  return (
+    <div className="mt-1 space-y-0.5 text-left">
+      {rows.map((row) => (
+        <div key={row.label} className="grid grid-cols-[44px_1fr_24px] items-center gap-1.5">
+          <span className="text-[9px] font-bold tracking-wider text-stone-400">
+            {row.label}
+          </span>
+          <div className="h-1.5 overflow-hidden border border-stone-700/80 bg-black/70">
+            <div
+              className={`h-full ${barFill} transition-all duration-200`}
+              style={{ width: `${row.value}%` }}
+            />
+          </div>
+          <span className="text-right font-mono text-[9px] font-bold text-stone-300">
+            {row.value}
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -303,39 +343,28 @@ export function CharacterSelectScreen({
   onBackToHome,
   onStartMatch,
 }: CharacterSelectScreenProps) {
-  const slotForId = (id: FighterId) =>
-    id === 'kazan'
-      ? 0
-      : id === 'subzerox'
-        ? 1
-        : id === 'goku'
-          ? 2
-          : id === 'kratos'
-            ? 3
-            : id === 'mc_ratao'
-              ? 4
-              : id === 'lucario'
-                ? 5
-                : id === 'jotaro'
-                  ? 6
-                  : id === 'barbie'
-                    ? 7
-                    : id === 'ze_gotinha'
-                      ? 8
-                      : id === 'ghostface'
-                        ? 9
-                        : id === 'arrogante'
-                          ? 10
-                          : 1;
+  const slotForId = (id: FighterId) => FIGHTER_SLOT_INDEX[id] ?? 1;
   const [p1Slot, setP1Slot] = useState<number>(slotForId(initialP1));
   const [p2Slot, setP2Slot] = useState<number>(slotForId(initialP2));
   const [p1Fighter, setP1Fighter] = useState<FighterId>(initialP1);
   const [p2Fighter, setP2Fighter] = useState<FighterId>(initialP2);
   const [p1Locked, setP1Locked] = useState<boolean>(false);
   const [p2Locked, setP2Locked] = useState<boolean>(false);
+  const [p1Flash, setP1Flash] = useState<boolean>(false);
+  const [p2Flash, setP2Flash] = useState<boolean>(false);
   const [activeMousePlayer, setActiveMousePlayer] = useState<1 | 2>(1);
   const [stageSelection, setStageSelection] = useState<StageSelection>(initialStageSelection);
   const [shakeSlot, setShakeSlot] = useState<number | null>(null);
+
+  const triggerSelectFlash = (player: 1 | 2) => {
+    if (player === 1) {
+      setP1Flash(true);
+      window.setTimeout(() => setP1Flash(false), 380);
+    } else {
+      setP2Flash(true);
+      window.setTimeout(() => setP2Flash(false), 380);
+    }
+  };
 
   const stageLabel = useMemo(() => {
     if (stageSelection === 'auto') return 'Rotação Automática (3 Arenas)';
@@ -361,7 +390,10 @@ export function CharacterSelectScreen({
       if (slot.fighterId) {
         setP1Fighter(slot.fighterId);
         if (confirm) {
-          setP1Locked((prev) => !prev);
+          setP1Locked((prev) => {
+            if (!prev) triggerSelectFlash(1);
+            return !prev;
+          });
           engine?.audio.playMenuConfirm();
         } else {
           engine?.audio.playMenuMove();
@@ -376,7 +408,10 @@ export function CharacterSelectScreen({
       if (slot.fighterId) {
         setP2Fighter(slot.fighterId);
         if (confirm) {
-          setP2Locked((prev) => !prev);
+          setP2Locked((prev) => {
+            if (!prev) triggerSelectFlash(2);
+            return !prev;
+          });
           engine?.audio.playMenuConfirm();
         } else {
           engine?.audio.playMenuMove();
@@ -403,6 +438,7 @@ export function CharacterSelectScreen({
       setP1Slot(slotIndex);
       setP1Fighter(slot.fighterId);
       setP1Locked(true);
+      triggerSelectFlash(1);
       if (!p2Locked) {
         setActiveMousePlayer(2);
       }
@@ -410,6 +446,7 @@ export function CharacterSelectScreen({
       setP2Slot(slotIndex);
       setP2Fighter(slot.fighterId);
       setP2Locked(true);
+      triggerSelectFlash(2);
     }
   };
 
@@ -437,6 +474,7 @@ export function CharacterSelectScreen({
     setP2Fighter(chosen);
     setP2Slot(slotForId(chosen));
     setP2Locked(true);
+    triggerSelectFlash(2);
   };
 
   const handleSelectLaunch = () => {
@@ -542,28 +580,7 @@ export function CharacterSelectScreen({
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
-  const fighterLabel = (id: FighterId) =>
-    id === 'kazan'
-      ? 'SCORPION'
-      : id === 'goku'
-        ? 'GOKU'
-        : id === 'kratos'
-          ? 'KRATOS'
-          : id === 'mc_ratao'
-            ? 'MC RATÃO'
-            : id === 'lucario'
-              ? 'LUCARIO'
-              : id === 'jotaro'
-                ? 'JOTARO'
-                : id === 'barbie'
-                  ? 'BARBIE'
-                  : id === 'ze_gotinha'
-                    ? 'ZÉ GOTINHA'
-                    : id === 'ghostface'
-                      ? 'GHOST FACE'
-                      : id === 'arrogante'
-                        ? 'ARROGANTE'
-                        : 'SUB-ZERO';
+  const fighterLabel = (id: FighterId) => FIGHTER_LABELS[id] ?? 'SUB-ZERO';
   const p1HoveredSlot = ROSTER_SLOTS[p1Slot];
   const p2HoveredSlot = ROSTER_SLOTS[p2Slot];
   const p1DisplayName = p1HoveredSlot.fighterId ? p1HoveredSlot.name : fighterLabel(p1Fighter);
@@ -721,8 +738,17 @@ export function CharacterSelectScreen({
               engine={engine}
               fighterId={p1Fighter}
               facing={1}
-              className="relative z-10 h-[92%] w-auto max-w-full object-contain drop-shadow-[0_0_18px_rgba(249,115,22,0.45)]"
+              animated
+              className={`relative z-10 h-[92%] w-auto max-w-full object-contain transition-transform duration-200 drop-shadow-[0_0_18px_rgba(249,115,22,0.45)] ${
+                p1Flash ? 'scale-105 brightness-125' : ''
+              }`}
             />
+            {p1Flash && (
+              <div
+                className="pointer-events-none absolute inset-0 z-20 animate-pulse bg-gradient-to-t from-orange-500/35 via-amber-300/20 to-transparent"
+                aria-hidden="true"
+              />
+            )}
           </div>
 
           {/* Bottom Banner */}
@@ -734,8 +760,9 @@ export function CharacterSelectScreen({
               className="text-xs font-black tracking-[0.14em] text-stone-100 sm:text-sm"
               style={{ fontFamily: "'Cinzel', serif" }}
             >
-              {p1Locked ? 'FIGHTER LOCKED' : 'SELECT YOUR FIGHTER'}
+              {p1Locked ? 'LUTADOR CONFIRMADO' : 'ESCOLHA SEU LUTADOR'}
             </p>
+            <FighterStatBars fighterId={p1Fighter} accentColor="orange" />
           </div>
         </div>
 
@@ -767,28 +794,7 @@ export function CharacterSelectScreen({
                   borderClass =
                     'border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.8)]';
                 } else if (slot.fighterId) {
-                  borderClass =
-                    slot.accent === 'fire'
-                      ? 'border-orange-500/50 hover:border-orange-400'
-                      : slot.accent === 'ki'
-                        ? 'border-orange-400/55 hover:border-cyan-300'
-                        : slot.accent === 'crimson'
-                          ? 'border-red-500/60 hover:border-orange-400'
-                          : slot.accent === 'rat'
-                            ? 'border-purple-500/60 hover:border-amber-400'
-                            : slot.accent === 'aura'
-                              ? 'border-blue-500/60 hover:border-cyan-300'
-                              : slot.accent === 'stand'
-                                ? 'border-violet-500/65 hover:border-amber-300'
-                                : slot.accent === 'pink'
-                                  ? 'border-pink-500/65 hover:border-pink-300'
-                                  : slot.accent === 'sus'
-                                    ? 'border-sky-400/70 hover:border-cyan-200'
-                                    : slot.accent === 'blood'
-                                      ? 'border-red-600/75 hover:border-rose-400'
-                                      : slot.accent === 'brazil'
-                                        ? 'border-yellow-400/75 hover:border-emerald-300'
-                                        : 'border-sky-500/50 hover:border-sky-400';
+                  borderClass = ACCENT_BORDER_CLASS[slot.accent];
                 }
 
                 return (
@@ -818,37 +824,16 @@ export function CharacterSelectScreen({
                         <div
                           className="pointer-events-none absolute inset-0 opacity-45"
                           style={{
-                            background:
-                              slot.accent === 'fire'
-                                ? 'radial-gradient(circle at 50% 65%, rgba(249,115,22,0.38), transparent 75%)'
-                                : slot.accent === 'ki'
-                                  ? 'radial-gradient(circle at 50% 65%, rgba(56,189,248,0.4), rgba(251,146,60,0.22) 55%, transparent 78%)'
-                                  : slot.accent === 'crimson'
-                                    ? 'radial-gradient(circle at 50% 65%, rgba(220,38,38,0.44), rgba(249,115,22,0.2) 55%, transparent 78%)'
-                                    : slot.accent === 'rat'
-                                      ? 'radial-gradient(circle at 50% 65%, rgba(168,85,247,0.45), rgba(250,204,21,0.22) 55%, transparent 78%)'
-                                      : slot.accent === 'aura'
-                                        ? 'radial-gradient(circle at 50% 65%, rgba(37,99,235,0.45), rgba(56,189,248,0.24) 55%, transparent 78%)'
-                                        : slot.accent === 'stand'
-                                          ? 'radial-gradient(circle at 50% 65%, rgba(139,92,246,0.45), rgba(250,204,21,0.22) 55%, transparent 78%)'
-                                          : slot.accent === 'pink'
-                                            ? 'radial-gradient(circle at 50% 65%, rgba(236,72,153,0.45), rgba(244,114,182,0.22) 55%, transparent 78%)'
-                                            : slot.accent === 'sus'
-                                              ? 'radial-gradient(circle at 50% 65%, rgba(56,189,248,0.48), rgba(224,242,254,0.22) 55%, transparent 78%)'
-                                              : slot.accent === 'blood'
-                                                ? 'radial-gradient(circle at 50% 65%, rgba(220,38,38,0.48), rgba(15,23,42,0.45) 58%, transparent 80%)'
-                                                : slot.accent === 'brazil'
-                                                  ? 'radial-gradient(circle at 50% 65%, rgba(250,204,21,0.46), rgba(34,197,94,0.28) 55%, transparent 78%)'
-                                                  : 'radial-gradient(circle at 50% 65%, rgba(56,189,248,0.38), transparent 75%)',
+                            background: ACCENT_GLOW_BG[slot.accent],
                           }}
                         />
                         <FighterPortraitCanvas
                           engine={engine}
                           fighterId={slot.fighterId}
                           facing={1}
-                          className="relative z-10 h-[86%] w-auto object-contain"
+                          className="relative z-10 h-[86%] w-auto object-contain transition-transform duration-150 group-hover:scale-105"
                         />
-                        <span className="absolute inset-x-0 bottom-0 z-10 bg-black/80 py-[1px] text-center text-[8px] font-extrabold tracking-wider text-stone-100 sm:text-[9px]">
+                        <span className="absolute inset-x-0 bottom-0 z-10 bg-black/82 py-[1px] text-center text-[8px] font-extrabold tracking-wider text-stone-100 sm:text-[9px]">
                           {slot.name}
                         </span>
                       </>
@@ -1030,8 +1015,17 @@ export function CharacterSelectScreen({
               engine={engine}
               fighterId={p2Fighter}
               facing={-1}
-              className="relative z-10 h-[92%] w-auto max-w-full object-contain drop-shadow-[0_0_18px_rgba(56,189,248,0.45)]"
+              animated
+              className={`relative z-10 h-[92%] w-auto max-w-full object-contain transition-transform duration-200 drop-shadow-[0_0_18px_rgba(56,189,248,0.45)] ${
+                p2Flash ? 'scale-105 brightness-125' : ''
+              }`}
             />
+            {p2Flash && (
+              <div
+                className="pointer-events-none absolute inset-0 z-20 animate-pulse bg-gradient-to-t from-sky-500/35 via-cyan-300/20 to-transparent"
+                aria-hidden="true"
+              />
+            )}
           </div>
 
           {/* Bottom Banner */}
@@ -1048,9 +1042,10 @@ export function CharacterSelectScreen({
                   ? 'OPONENTE PRONTO'
                   : 'ESCOLHER OPONENTE'
                 : p2Locked
-                  ? 'FIGHTER LOCKED'
-                  : 'CHOOSE FIGHTER'}
+                  ? 'LUTADOR CONFIRMADO'
+                  : 'ESCOLHA SEU LUTADOR'}
             </p>
+            <FighterStatBars fighterId={p2Fighter} accentColor="sky" />
           </div>
         </div>
       </section>

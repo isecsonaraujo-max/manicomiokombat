@@ -12,6 +12,7 @@ import { BarbieSpriteBank } from './barbieSprites';
 import { ZeGotinhaSpriteBank } from './zeGotinhaSprites';
 import { GhostFaceSpriteBank } from './ghostFaceSprites';
 import { ArroganteSpriteBank } from './arroganteSprites';
+import { XandynhoSpriteBank } from './xandynhoSprites';
 import {
   AiDifficulty,
   AttackSpec,
@@ -609,6 +610,48 @@ const ATTACK_SPECS: Record<string, AttackSpec> = {
     height: 'mid',
     launches: true,
   },
+  XANDYNHO_KEYTAR_RUSH: {
+    startup: 4,
+    active: 12,
+    recovery: 9,
+    damage: 13,
+    chipDamage: 2,
+    hitstun: 22,
+    blockstun: 13,
+    hitstop: 4,
+    pushback: 30,
+    shake: 11,
+    height: 'mid',
+    knockdown: true,
+  },
+  XANDYNHO_BASS_DROP: {
+    startup: 6,
+    active: 11,
+    recovery: 11,
+    damage: 15,
+    chipDamage: 3,
+    hitstun: 26,
+    blockstun: 14,
+    hitstop: 5,
+    pushback: 34,
+    shake: 14,
+    height: 'low',
+    launches: true,
+  },
+  XANDYNHO_SUPER: {
+    startup: 8,
+    active: 14,
+    recovery: 12,
+    damage: 18,
+    chipDamage: 4,
+    hitstun: 28,
+    blockstun: 16,
+    hitstop: 6,
+    pushback: 38,
+    shake: 18,
+    height: 'mid',
+    launches: true,
+  },
 };
 
 const RATAO_ENERGY_COST: Record<string, number> = {
@@ -657,6 +700,10 @@ const SPECIAL_STATE_ENERGY_COST: Partial<Record<FighterState, number>> = {
   ARROGANTE_CROWN_DASH: 25,
   ARROGANTE_SLIDE_SHOT: 30,
   ARROGANTE_SUPER: 50,
+  // Xandynho
+  XANDYNHO_KEYTAR_RUSH: 25,
+  XANDYNHO_BASS_DROP: 30,
+  XANDYNHO_SUPER: 50,
 };
 
 function isNormalAttackState(state: FighterState): boolean {
@@ -717,7 +764,9 @@ function createFighter(playerIndex: 1 | 2, id: FighterId): Fighter {
                         ? 'GHOST FACE'
                         : id === 'arrogante'
                           ? 'ARROGANTE'
-                          : 'SUB-ZERO',
+                          : id === 'xandynho'
+                            ? 'XANDYNHO'
+                            : 'SUB-ZERO',
     title:
       id === 'kazan'
         ? 'Ninja do Fogo'
@@ -739,7 +788,9 @@ function createFighter(playerIndex: 1 | 2, id: FighterId): Fighter {
                         ? 'Lâmina da Noite'
                         : id === 'arrogante'
                           ? 'Camisa 10'
-                          : 'Ninja do Gelo',
+                          : id === 'xandynho'
+                            ? 'Mestre do Teclado'
+                            : 'Ninja do Gelo',
     x: isP1 ? 360 : 920,
     y: GROUND_Y,
     vx: 0,
@@ -802,6 +853,7 @@ export class FightingGameEngine {
   private zeGotinhaSprites: ZeGotinhaSpriteBank;
   private ghostFaceSprites: GhostFaceSpriteBank;
   private arroganteSprites: ArroganteSpriteBank;
+  private xandynhoSprites: XandynhoSpriteBank;
 
   private p1: Fighter;
   private p2: Fighter;
@@ -911,6 +963,7 @@ export class FightingGameEngine {
     this.zeGotinhaSprites = new ZeGotinhaSpriteBank();
     this.ghostFaceSprites = new GhostFaceSpriteBank();
     this.arroganteSprites = new ArroganteSpriteBank();
+    this.xandynhoSprites = new XandynhoSpriteBank();
     this.p1 = createFighter(1, 'kazan');
     this.p2 = createFighter(2, 'subzerox');
     this.onSnapshot = onSnapshot;
@@ -928,6 +981,7 @@ export class FightingGameEngine {
     this.zeGotinhaSprites.loadAll();
     this.ghostFaceSprites.loadAll();
     this.arroganteSprites.loadAll();
+    this.xandynhoSprites.loadAll();
     window.addEventListener('keydown', this.handleKeyDown);
     window.addEventListener('keyup', this.handleKeyUp);
     this.lastTimestamp = performance.now();
@@ -1010,7 +1064,7 @@ export class FightingGameEngine {
     }
   }
 
-  public getFighterPreviewFrame(fighterId: FighterId) {
+  public getFighterPreviewFrame(fighterId: FighterId, animTick = 0) {
     if (fighterId === 'kazan') return this.scorpionSprites.getIdlePreviewFrame();
     if (fighterId === 'goku') return this.gokuSprites.getIdlePreviewFrame();
     if (fighterId === 'kratos') return this.kratosSprites.getIdlePreviewFrame();
@@ -1021,6 +1075,7 @@ export class FightingGameEngine {
     if (fighterId === 'ze_gotinha') return this.zeGotinhaSprites.getIdlePreviewFrame();
     if (fighterId === 'ghostface') return this.ghostFaceSprites.getIdlePreviewFrame();
     if (fighterId === 'arrogante') return this.arroganteSprites.getIdlePreviewFrame();
+    if (fighterId === 'xandynho') return this.xandynhoSprites.getIdlePreviewFrame(animTick);
     return this.subZeroSprites.getIdlePreviewFrame();
   }
 
@@ -1264,9 +1319,7 @@ export class FightingGameEngine {
       if (this.decals[i].alpha <= 0.02) this.decals.splice(i, 1);
     }
 
-    if (this.shakeIntensity > 0) {
-      this.shakeIntensity = Math.max(0, this.shakeIntensity - 0.85);
-    }
+    this.shakeIntensity = 0;
 
     if (this.phase === 'TITLE') {
       this.p1.stateFrame++;
@@ -1298,6 +1351,17 @@ export class FightingGameEngine {
     }
 
     if (this.phase === 'FIGHTING') {
+      // Smoothly relax combat micro-zoom pulse back toward default 1.0 framing
+      if (this.cameraZoom !== 1) {
+        this.cameraZoom += (1 - this.cameraZoom) * 0.14;
+        this.cameraFocusX += (CANVAS_WIDTH / 2 - this.cameraFocusX) * 0.14;
+        this.cameraFocusY += (CANVAS_HEIGHT / 2 - this.cameraFocusY) * 0.14;
+        if (Math.abs(this.cameraZoom - 1) < 0.002) {
+          this.cameraZoom = 1;
+          this.cameraFocusX = CANVAS_WIDTH / 2;
+          this.cameraFocusY = CANVAS_HEIGHT / 2;
+        }
+      }
       if (this.tick % 60 === 0 && this.timerFrames > 0) {
         this.emitSnapshot();
       }
@@ -1933,6 +1997,30 @@ export class FightingGameEngine {
         this.spawnBloodBurst(loser.x, GROUND_Y - 92, 32);
         this.spawnElementalImpact('arrogante', loser.x, GROUND_Y - 92, 38);
       }
+    } else if (winner.id === 'xandynho') {
+      // XANDYNHO CONCERTO FATAL (MÚSICA DO TECLADO)
+      if (this.phaseFrame === 10) {
+        this.audio.playKeyboardSymphony();
+        this.spawnSparks(winner.x, GROUND_Y - 96, 18, '#38bdf8');
+      } else if (this.phaseFrame >= 16 && this.phaseFrame < 52) {
+        const targetX = loser.x - winner.facing * 92;
+        winner.x += (targetX - winner.x) * 0.16;
+        this.clampArena(winner);
+        if (this.phaseFrame === 26 || this.phaseFrame === 42) {
+          this.audio.playKeyboardWave();
+          this.shakeIntensity = 13;
+          this.spawnElementalImpact('xandynho', loser.x, GROUND_Y - 98, 16);
+        }
+      } else if (this.phaseFrame === 64) {
+        this.audio.playKeyboardBassDrop();
+        this.audio.playFireExplosion();
+        this.shakeIntensity = 28;
+        loser.shattered = true;
+        this.spawnParticle(loser.x, GROUND_Y - 92, 0, 0, 36, '#c084fc', 'ring', 28);
+        this.spawnParticle(loser.x, GROUND_Y - 92, 0, 0, 24, '#38bdf8', 'ring', 24);
+        this.spawnBloodBurst(loser.x, GROUND_Y - 92, 30);
+        this.spawnElementalImpact('xandynho', loser.x, GROUND_Y - 92, 40);
+      }
     } else {
       // SUB-ZEROX CRYO SHATTER FATALITY
       if (this.phaseFrame < 44) {
@@ -2191,12 +2279,15 @@ export class FightingGameEngine {
       f.state === 'GHOSTFACE_SUPER' ||
       f.state === 'ARROGANTE_CROWN_DASH' ||
       f.state === 'ARROGANTE_SLIDE_SHOT' ||
-      f.state === 'ARROGANTE_SUPER'
+      f.state === 'ARROGANTE_SUPER' ||
+      f.state === 'XANDYNHO_KEYTAR_RUSH' ||
+      f.state === 'XANDYNHO_BASS_DROP' ||
+      f.state === 'XANDYNHO_SUPER'
     ) {
       const spec = ATTACK_SPECS[f.state];
       const total = spec.startup + spec.active + spec.recovery;
 
-      // Charge Slash, Dragon Fist, Spartan Rush, MC Ratão, Lucario, Jotaro, Barbie, Zé Gotinha, Ghost Face & Arrogante rush specials propel horizontally during active window
+      // Rush, dash & super horizontal propulsion
       if (f.state === 'DRAGON_FIST' && f.stateFrame >= 4 && f.stateFrame < 17) {
         f.vx = f.facing * 12.6;
         f.x += f.vx;
@@ -2235,6 +2326,14 @@ export class FightingGameEngine {
         this.clampArena(f);
       } else if (f.state === 'ARROGANTE_SUPER' && f.stateFrame >= 6 && f.stateFrame < 18) {
         f.vx = f.facing * 7.0;
+        f.x += f.vx;
+        this.clampArena(f);
+      } else if (f.state === 'XANDYNHO_KEYTAR_RUSH' && f.stateFrame >= 4 && f.stateFrame < 16) {
+        f.vx = f.facing * 14.2;
+        f.x += f.vx;
+        this.clampArena(f);
+      } else if (f.state === 'XANDYNHO_BASS_DROP' && f.stateFrame >= 6 && f.stateFrame < 15) {
+        f.vx = f.facing * 4.5;
         f.x += f.vx;
         this.clampArena(f);
       } else if (f.state === 'JOTARO_ORA_RUSH' && f.stateFrame >= 4 && f.stateFrame < 20) {
@@ -2377,6 +2476,20 @@ export class FightingGameEngine {
         this.spawnParticle(f.x + f.facing * 42, f.y - 96, 0, 0, 34, '#facc15', 'ring', 24);
         this.spawnParticle(f.x + f.facing * 42, f.y - 96, 0, 0, 18, '#38bdf8', 'ring', 20);
         this.spawnSparks(f.x + f.facing * 54, f.y - 96, 32, '#facc15');
+      } else if (f.state === 'XANDYNHO_KEYTAR_RUSH' && f.stateFrame === spec.startup) {
+        this.audio.playKeyboardWave();
+        this.spawnElementalImpact('xandynho', f.x + f.facing * 48, f.y - 94, 14);
+      } else if (f.state === 'XANDYNHO_BASS_DROP' && f.stateFrame === spec.startup) {
+        this.audio.playKeyboardBassDrop();
+        this.shakeIntensity = Math.max(this.shakeIntensity, 14);
+        this.spawnParticle(f.x + f.facing * 36, GROUND_Y - 14, 0, 0, 28, '#c084fc', 'ring', 20);
+        this.spawnElementalImpact('xandynho', f.x + f.facing * 46, GROUND_Y - 38, 20);
+      } else if (f.state === 'XANDYNHO_SUPER' && f.stateFrame === spec.startup) {
+        this.audio.playKeyboardSymphony();
+        this.shakeIntensity = Math.max(this.shakeIntensity, 17);
+        this.spawnParticle(f.x, f.y - 96, 0, 0, 36, '#38bdf8', 'ring', 24);
+        this.spawnParticle(f.x, f.y - 96, 0, 0, 22, '#c084fc', 'ring', 20);
+        this.spawnElementalImpact('xandynho', f.x + f.facing * 32, f.y - 96, 30);
       } else if (f.state === 'RATAO_CHUTE_RELAMPAGO' && f.stateFrame === spec.startup) {
         this.audio.playElectricKick();
         this.spawnSparks(f.x + f.facing * 45, f.y - 96, 14, '#38bdf8');
@@ -2432,13 +2545,13 @@ export class FightingGameEngine {
         if ((input.specialJustPressed || input.power2JustPressed) && f.specialCooldown === 0) {
           if (this.triggerFighterSpecial(f, input)) return;
         }
-        if ((f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante') && input.punchJustPressed && !input.down) {
+        if ((f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante' || f.id === 'xandynho') && input.punchJustPressed && !input.down) {
           if (f.state === 'PUNCH') {
             f.state = 'LOW_SLASH';
             f.stateFrame = 0;
             f.vx = f.facing * 3.5;
             f.attackHitRegistered = false;
-            this.audio.playWhoosh(false);
+            this.playAttackSfx(f, false);
             return;
           }
           if (f.state === 'LOW_SLASH') {
@@ -2446,7 +2559,7 @@ export class FightingGameEngine {
             f.stateFrame = 0;
             f.vx = f.facing * 4.5;
             f.attackHitRegistered = false;
-            this.audio.playWhoosh(true);
+            this.playAttackSfx(f, true);
             return;
           }
           if (f.state === 'COMBO_STRIKE') {
@@ -2454,7 +2567,7 @@ export class FightingGameEngine {
             f.stateFrame = 0;
             f.vx = f.facing * 4;
             f.attackHitRegistered = false;
-            this.audio.playWhoosh(true);
+            this.playAttackSfx(f, true);
             return;
           }
         }
@@ -2468,19 +2581,19 @@ export class FightingGameEngine {
           f.stateFrame = 0;
           f.vx = f.facing * 3;
           f.attackHitRegistered = false;
-          this.audio.playWhoosh(false);
+          this.playAttackSfx(f, false);
           return;
         }
         if ((f.state === 'PUNCH' || f.state === 'LOW_SLASH' || f.state === 'COMBO_STRIKE') && input.kickJustPressed) {
           f.state = input.down
             ? 'SWEEP'
-            : f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante'
+            : f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante' || f.id === 'xandynho'
               ? 'HEAVY_KICK'
               : 'KICK';
           f.stateFrame = 0;
           f.vx = f.facing * 2.5;
           f.attackHitRegistered = false;
-          this.audio.playWhoosh(true);
+          this.playAttackSfx(f, true);
           return;
         }
         if ((f.state === 'PUNCH' || f.state === 'KICK' || f.state === 'LOW_SLASH' || f.state === 'LOW_KICK') && input.punchJustPressed && input.down) {
@@ -2488,7 +2601,7 @@ export class FightingGameEngine {
           f.stateFrame = 0;
           f.vx = f.facing * 2;
           f.attackHitRegistered = false;
-          this.audio.playWhoosh(true);
+          this.playAttackSfx(f, true);
           return;
         }
         if ((f.state === 'KICK' || f.state === 'LOW_SLASH' || f.state === 'LOW_KICK') && input.kickJustPressed && input.down) {
@@ -2496,7 +2609,7 @@ export class FightingGameEngine {
           f.stateFrame = 0;
           f.vx = f.facing * 2;
           f.attackHitRegistered = false;
-          this.audio.playWhoosh(true);
+          this.playAttackSfx(f, true);
           return;
         }
       }
@@ -2714,12 +2827,12 @@ export class FightingGameEngine {
           f.state = 'AIR_PUNCH';
           f.stateFrame = 0;
           f.attackHitRegistered = false;
-          this.audio.playWhoosh(false);
+          this.playAttackSfx(f, false);
         } else if (input.kickJustPressed) {
           f.state = 'AIR_KICK';
           f.stateFrame = 0;
           f.attackHitRegistered = false;
-          this.audio.playWhoosh(true);
+          this.playAttackSfx(f, true);
         }
       } else if (f.state === 'AIR_PUNCH' || f.state === 'AIR_KICK') {
         this.spawnAttackElementalFX(f);
@@ -2750,6 +2863,18 @@ export class FightingGameEngine {
         f.landingTimer = 8;
         f.facing = opp.x >= f.x ? 1 : -1;
         this.audio.playLanding();
+        for (let i = 0; i < 5; i++) {
+          this.spawnParticle(
+            f.x + (Math.random() - 0.5) * 34,
+            GROUND_Y - 2,
+            (Math.random() - 0.5) * 4.5,
+            -0.6 - Math.random() * 1.4,
+            3 + Math.random() * 2.5,
+            'rgba(148, 163, 184, 0.55)',
+            'smoke',
+            15
+          );
+        }
 
         if (this.consumeBufferedAction(f, input)) return;
 
@@ -2794,7 +2919,7 @@ export class FightingGameEngine {
         }
         if (input.punchJustPressed) {
           const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-          const hasHeavy = f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante';
+          const hasHeavy = f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante' || f.id === 'xandynho';
           f.state =
             input.down
               ? 'UPPERCUT'
@@ -2807,12 +2932,12 @@ export class FightingGameEngine {
           f.vx = dashDir * 3.5;
           f.attackHitRegistered = false;
           f.wavedashChain = 0;
-          this.audio.playWhoosh(input.down);
+          this.playAttackSfx(f, input.down || f.state === 'HEAVY_PUNCH');
           return;
         }
         if (input.kickJustPressed) {
           const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-          const hasHeavy = f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante';
+          const hasHeavy = f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante' || f.id === 'xandynho';
           f.state =
             input.down
               ? 'SWEEP'
@@ -2825,7 +2950,7 @@ export class FightingGameEngine {
           f.vx = dashDir * 3.5;
           f.attackHitRegistered = false;
           f.wavedashChain = 0;
-          this.audio.playWhoosh(true);
+          this.playAttackSfx(f, true);
           return;
         }
         if (input.upJustPressed) {
@@ -2951,7 +3076,7 @@ export class FightingGameEngine {
     // 3. Attacks
     if (input.punchJustPressed) {
       const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-      const hasHeavy = f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante';
+      const hasHeavy = f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante' || f.id === 'xandynho';
       f.state =
         input.down
           ? 'UPPERCUT'
@@ -2964,13 +3089,13 @@ export class FightingGameEngine {
       f.vx *= 0.35;
       f.attackHitRegistered = false;
       f.wavedashChain = 0;
-      this.audio.playWhoosh(input.down || f.state === 'HEAVY_PUNCH');
+      this.playAttackSfx(f, input.down || f.state === 'HEAVY_PUNCH');
       return;
     }
 
     if (input.kickJustPressed) {
       const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-      const hasHeavy = f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante';
+      const hasHeavy = f.id === 'mc_ratao' || f.id === 'lucario' || f.id === 'jotaro' || f.id === 'barbie' || f.id === 'ze_gotinha' || f.id === 'ghostface' || f.id === 'arrogante' || f.id === 'xandynho';
       f.state =
         input.down
           ? 'SWEEP'
@@ -2983,7 +3108,7 @@ export class FightingGameEngine {
       f.vx *= 0.35;
       f.attackHitRegistered = false;
       f.wavedashChain = 0;
-      this.audio.playWhoosh(true);
+      this.playAttackSfx(f, true);
       return;
     }
 
@@ -2999,6 +3124,18 @@ export class FightingGameEngine {
       f.wavedashChain = 0;
       f.state = 'JUMP';
       f.stateFrame = 0;
+      for (let i = 0; i < 4; i++) {
+        this.spawnParticle(
+          f.x + (Math.random() - 0.5) * 28,
+          GROUND_Y - 2,
+          (Math.random() - 0.5) * 3.5,
+          -0.6 - Math.random() * 1.3,
+          3 + Math.random() * 2,
+          'rgba(148, 163, 184, 0.5)',
+          'smoke',
+          14
+        );
+      }
       return;
     }
 
@@ -3030,7 +3167,8 @@ export class FightingGameEngine {
         f.id === 'barbie' ||
         f.id === 'ze_gotinha' ||
         f.id === 'ghostface' ||
-        f.id === 'arrogante';
+        f.id === 'arrogante' ||
+        f.id === 'xandynho';
       const buffMult = f.auraBuffTimer > 0 ? 1.10 : 1;
       const fwdSpd = (agile ? WALK_FWD_SPEED * 1.05 : WALK_FWD_SPEED) * buffMult;
       const backSpd = (agile ? WALK_BACK_SPEED * 1.05 : WALK_BACK_SPEED) * buffMult;
@@ -3043,6 +3181,18 @@ export class FightingGameEngine {
       if (f.state !== nextWalk) {
         f.state = nextWalk;
         f.stateFrame = 0;
+      }
+      if (movingForward && f.stateFrame % 9 === 0) {
+        this.spawnParticle(
+          f.x - f.facing * 12,
+          GROUND_Y - 2,
+          -f.facing * (1 + Math.random() * 1.4),
+          -0.5 - Math.random() * 0.9,
+          2.8 + Math.random() * 1.6,
+          'rgba(148, 163, 184, 0.42)',
+          'smoke',
+          12
+        );
       }
       return;
     }
@@ -3057,7 +3207,8 @@ export class FightingGameEngine {
       f.id === 'barbie' ||
       f.id === 'ze_gotinha' ||
       f.id === 'ghostface' ||
-      f.id === 'arrogante'
+      f.id === 'arrogante' ||
+      f.id === 'xandynho'
         ? 0.72
         : 0.65;
     if (Math.abs(f.vx) < 0.25) f.vx = 0;
@@ -3140,7 +3291,7 @@ export class FightingGameEngine {
         f.vx *= 0.35;
         f.attackHitRegistered = false;
         f.wavedashChain = 0;
-        this.audio.playWhoosh(buf.kind !== 'PUNCH');
+        this.playAttackSfx(f, buf.kind !== 'PUNCH');
         return true;
 
       case 'SWEEP':
@@ -3151,7 +3302,7 @@ export class FightingGameEngine {
         f.vx *= 0.35;
         f.attackHitRegistered = false;
         f.wavedashChain = 0;
-        this.audio.playWhoosh(true);
+        this.playAttackSfx(f, true);
         return true;
 
       case 'JUMP': {
@@ -3538,7 +3689,40 @@ export class FightingGameEngine {
       return { state: 'SPECIAL', cooldown: 70, vx: 0, cost: getSpecialMoveEnergyCost(f.id, 'SPECIAL') };
     }
 
+    if (f.id === 'xandynho') {
+      if (input.power2JustPressed) {
+        if (moveDir === f.facing) {
+          return { state: 'XANDYNHO_KEYTAR_RUSH', cooldown: 66, vx: f.facing * 4.5, cost: getSpecialMoveEnergyCost(f.id, 'XANDYNHO_KEYTAR_RUSH'), audioKind: 'dash' };
+        }
+        if (input.down) {
+          return { state: 'XANDYNHO_BASS_DROP', cooldown: 72, vx: f.facing * 2.5, cost: getSpecialMoveEnergyCost(f.id, 'XANDYNHO_BASS_DROP'), audioKind: 'whoosh' };
+        }
+        return { state: 'XANDYNHO_SUPER', cooldown: 98, vx: 0, cost: getSpecialMoveEnergyCost(f.id, 'XANDYNHO_SUPER'), audioKind: 'aura' };
+      }
+      if (moveDir === f.facing) {
+        return { state: 'XANDYNHO_KEYTAR_RUSH', cooldown: 66, vx: f.facing * 4.5, cost: getSpecialMoveEnergyCost(f.id, 'XANDYNHO_KEYTAR_RUSH'), audioKind: 'dash' };
+      }
+      if (input.down || input.up) {
+        return { state: 'XANDYNHO_BASS_DROP', cooldown: 72, vx: f.facing * 2.5, cost: getSpecialMoveEnergyCost(f.id, 'XANDYNHO_BASS_DROP'), audioKind: 'whoosh' };
+      }
+      return { state: 'SPECIAL', cooldown: 70, vx: 0, cost: getSpecialMoveEnergyCost(f.id, 'SPECIAL') };
+    }
+
     return { state: 'SPECIAL', cooldown: 85, vx: 0, cost: 0 };
+  }
+
+  private playAttackSfx(f: Fighter, heavy: boolean): void {
+    if (f.id === 'xandynho') {
+      if (f.state === 'SWEEP' || f.state === 'XANDYNHO_BASS_DROP') {
+        this.audio.playKeyboardBassDrop();
+      } else if (f.state === 'HEAVY_PUNCH' || f.state === 'COMBO_STRIKE') {
+        this.audio.playKeyboardWave();
+      } else {
+        this.audio.playKeyboardNote(heavy, f.comboCount + f.stateFrame + (f.state === 'UPPERCUT' || f.state === 'KICK' ? 3 : 0));
+      }
+      return;
+    }
+    this.audio.playWhoosh(heavy);
   }
 
   private triggerFighterSpecial(f: Fighter, input: PlayerInput): boolean {
@@ -3560,6 +3744,17 @@ export class FightingGameEngine {
     f.stateFrame = 0;
     f.vx = move.vx;
     f.specialCooldown = move.cooldown;
+
+    if (f.id === 'xandynho') {
+      if (move.state === 'XANDYNHO_BASS_DROP') {
+        this.audio.playKeyboardNote(true, 0);
+      } else if (move.state === 'XANDYNHO_SUPER') {
+        this.audio.playKeyboardNote(true, 4);
+      } else {
+        this.audio.playKeyboardNote(false, 2);
+      }
+      return true;
+    }
 
     if (move.audioKind === 'dash') {
       this.audio.playDash(true);
@@ -4590,6 +4785,96 @@ export class FightingGameEngine {
       };
     }
 
+    // Dynamic hitboxes synchronized with Xandynho's keyboard music waves, sound pillars & bass drops
+    if (f.id === 'xandynho') {
+      if (f.state === 'XANDYNHO_SUPER') {
+        return {
+          rect: {
+            x: f.facing === 1 ? f.x - 36 : f.x - 204,
+            y: f.y - 186,
+            w: 240,
+            h: 180,
+          },
+          spec,
+        };
+      }
+      if (f.state === 'XANDYNHO_BASS_DROP' || f.state === 'SWEEP') {
+        return {
+          rect: {
+            x: f.facing === 1 ? f.x - 24 : f.x - 156,
+            y: f.y - 118,
+            w: 180,
+            h: 112,
+          },
+          spec,
+        };
+      }
+      if (f.state === 'XANDYNHO_KEYTAR_RUSH') {
+        return {
+          rect: {
+            x: f.facing === 1 ? f.x + 8 : f.x - 132,
+            y: f.y - 148,
+            w: 124,
+            h: 96,
+          },
+          spec,
+        };
+      }
+      if (f.state === 'COMBO_STRIKE' || f.state === 'HEAVY_PUNCH') {
+        return {
+          rect: {
+            x: f.facing === 1 ? f.x + 12 : f.x - 166,
+            y: f.y - 154,
+            w: 154,
+            h: 110,
+          },
+          spec,
+        };
+      }
+      if (f.state === 'UPPERCUT' || f.state === 'KICK' || f.state === 'AIR_KICK') {
+        return {
+          rect: {
+            x: f.facing === 1 ? f.x - 20 : f.x - 118,
+            y: f.y - 178,
+            w: 138,
+            h: 132,
+          },
+          spec,
+        };
+      }
+      if (f.state === 'HEAVY_KICK' || f.state === 'LOW_KICK') {
+        return {
+          rect: {
+            x: f.facing === 1 ? f.x - 18 : f.x - 134,
+            y: f.y - 152,
+            w: 152,
+            h: 108,
+          },
+          spec,
+        };
+      }
+      if (f.state === 'AIR_PUNCH') {
+        return {
+          rect: {
+            x: f.facing === 1 ? f.x + 6 : f.x - 116,
+            y: f.y - 136,
+            w: 110,
+            h: 84,
+          },
+          spec,
+        };
+      }
+      return {
+        rect: {
+          x: f.facing === 1 ? f.x + 12 : f.x - 108,
+          y: f.y - 140,
+          w: 96,
+          h: 64,
+        },
+        spec,
+      };
+    }
+
     const pose = computePose(f.state, f.stateFrame, f.vy, f.fatalityPhase);
     const useFoot = f.state === 'KICK' || f.state === 'AIR_KICK' || f.state === 'SWEEP';
     const localPoint = useFoot ? pose.leadFoot : pose.leadHand;
@@ -4703,7 +4988,6 @@ export class FightingGameEngine {
     const heavy = Boolean(spec.launches || spec.knockdown || finalDamage >= 13);
     this.audio.playHit(heavy);
     this.hitstopFrames = Math.max(this.hitstopFrames, spec.hitstop);
-    this.shakeIntensity = Math.max(this.shakeIntensity, spec.shake);
 
     // Impact particles: blood + elemental hit sparks
     this.spawnBloodBurst(hitX, hitY, heavy ? 16 : 9);
@@ -4926,6 +5210,24 @@ export class FightingGameEngine {
         vx: dir * 15.0,
         dir,
         radius: 24,
+        life: 0,
+        returning: false,
+        hooked: false,
+        active: true,
+      });
+    } else if (f.id === 'xandynho') {
+      this.audio.playKeyboardWave();
+      this.projectiles.push({
+        id: this.projectileSeq++,
+        ownerIndex: f.playerIndex,
+        type: 'xandynho_note_wave',
+        x: f.x + dir * 78,
+        y: f.y - 98,
+        originX: f.x + dir * 58,
+        originY: f.y - 98,
+        vx: dir * 14.8,
+        dir,
+        radius: 28,
         life: 0,
         returning: false,
         hooked: false,
@@ -5726,6 +6028,60 @@ export class FightingGameEngine {
         if (p.x < -50 || p.x > CANVAS_WIDTH + 50) {
           this.projectiles.splice(i, 1);
         }
+      } else if (p.type === 'xandynho_note_wave') {
+        p.x += p.vx;
+        if (this.tick % 3 === 0) {
+          this.spawnParticle(
+            p.x - p.dir * 16,
+            p.y + (Math.random() - 0.5) * 26,
+            -p.dir * 2.0,
+            -0.8 + (Math.random() - 0.5) * 1.6,
+            15,
+            Math.random() > 0.35 ? '#38bdf8' : '#c084fc',
+            'note',
+            18
+          );
+        }
+
+        const hurtbox = this.getHurtbox(target);
+        const projBox: Rect = {
+          x: p.x - p.radius,
+          y: p.y - p.radius,
+          w: p.radius * 2,
+          h: p.radius * 2,
+        };
+
+        if (hurtbox && rectsOverlap(projBox, hurtbox)) {
+          const blocking = target.state === 'BLOCK_STAND' || target.state === 'BLOCK_CROUCH';
+          if (blocking) {
+            target.hp = Math.max(1, target.hp - 2);
+            this.hitstopFrames = 2;
+            this.shakeIntensity = 5;
+            this.audio.playBlock();
+            this.spawnSparks(p.x, p.y, 12, '#7dd3fc');
+          } else {
+            target.hp = Math.max(0, target.hp - 9);
+            target.hitFlashTimer = 6;
+            target.lastHitHeight = 'mid';
+            target.state = 'HITSTUN';
+            target.stateFrame = 0;
+            target.vx = p.dir * 6;
+            owner.comboCount++;
+            owner.comboDisplayTimer = 105;
+            this.hitstopFrames = 3;
+            this.shakeIntensity = 9;
+            this.audio.playKeyboardNote(true, owner.comboCount);
+            this.spawnBloodBurst(p.x, p.y, 7);
+            this.spawnElementalImpact('xandynho', p.x, p.y, 18);
+            this.emitSnapshot();
+          }
+          this.projectiles.splice(i, 1);
+          continue;
+        }
+
+        if (p.x < -55 || p.x > CANVAS_WIDTH + 55) {
+          this.projectiles.splice(i, 1);
+        }
       } else {
         // ICE ORB
         p.x += p.vx;
@@ -5815,6 +6171,7 @@ export class FightingGameEngine {
     const isZeGotinha = f.id === 'ze_gotinha';
     const isGhostFace = f.id === 'ghostface';
     const isArrogante = f.id === 'arrogante';
+    const isXandynho = f.id === 'xandynho';
     if (this.tick % 2 === 0) {
       f.afterimages.push({
         x: f.x,
@@ -5843,8 +6200,26 @@ export class FightingGameEngine {
                           ? 'rgba(220, 38, 38, 0.58)'
                           : isArrogante
                             ? 'rgba(250, 204, 21, 0.60)'
-                            : 'rgba(56, 189, 248, 0.55)',
+                            : isXandynho
+                              ? 'rgba(56, 189, 248, 0.62)'
+                              : 'rgba(56, 189, 248, 0.55)',
       });
+    }
+
+    if (isXandynho && this.tick % 2 === 0) {
+      this.spawnParticle(
+        f.x + f.facing * (30 + Math.random() * 44),
+        f.y - 72 - Math.random() * 58,
+        f.facing * (1.2 + Math.random() * 2.2),
+        -1.5 - Math.random() * 1.8,
+        14 + Math.random() * 5,
+        f.state === 'XANDYNHO_BASS_DROP' || f.state === 'SWEEP' || f.state === 'XANDYNHO_SUPER'
+          ? (Math.random() > 0.45 ? '#c084fc' : '#38bdf8')
+          : (Math.random() > 0.3 ? '#38bdf8' : '#e0f2fe'),
+        'note',
+        20
+      );
+      return;
     }
 
     this.spawnParticle(
@@ -5950,6 +6325,7 @@ export class FightingGameEngine {
     const isZeGotinha = id === 'ze_gotinha';
     const isGhostFace = id === 'ghostface';
     const isArrogante = id === 'arrogante';
+    const isXandynho = id === 'xandynho';
     this.spawnParticle(
       x,
       y,
@@ -5968,7 +6344,7 @@ export class FightingGameEngine {
                 ? '#ec4899'
                 : isArrogante
                   ? '#facc15'
-                  : isZeGotinha
+                  : isXandynho
                     ? '#38bdf8'
                     : '#38bdf8',
       'ring',
@@ -5977,6 +6353,19 @@ export class FightingGameEngine {
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI * 2;
       const spd = 2 + Math.random() * 7;
+      if (isXandynho && i % 3 === 0) {
+        this.spawnParticle(
+          x,
+          y,
+          Math.cos(ang) * spd * 0.75,
+          Math.sin(ang) * spd * 0.75 - 1.5,
+          14 + Math.random() * 5,
+          i % 2 === 0 ? '#38bdf8' : '#c084fc',
+          'note',
+          24
+        );
+        continue;
+      }
       this.spawnParticle(
         x,
         y,
@@ -6019,10 +6408,14 @@ export class FightingGameEngine {
                           ? i % 2 === 0
                             ? '#facc15'
                             : '#38bdf8'
-                          : i % 2 === 0
-                            ? '#e0f2fe'
-                            : '#38bdf8',
-        isKazan || isKratos ? 'fire' : isGoku || isRatao || isLucario || isJotaro || isBarbie || isZeGotinha || isGhostFace || isArrogante ? 'spark' : 'ice',
+                          : isXandynho
+                            ? i % 2 === 0
+                              ? '#38bdf8'
+                              : '#c084fc'
+                            : i % 2 === 0
+                              ? '#e0f2fe'
+                              : '#38bdf8',
+        isKazan || isKratos ? 'fire' : isGoku || isRatao || isLucario || isJotaro || isBarbie || isZeGotinha || isGhostFace || isArrogante || isXandynho ? 'spark' : 'ice',
         22
       );
     }
@@ -6089,16 +6482,11 @@ export class FightingGameEngine {
     const ctx = this.ctx;
     ctx.save();
 
-    // Camera zoom (for Fatality) + Screen Shake
-    const sx = (Math.random() - 0.5) * 2 * this.shakeIntensity;
-    const sy = (Math.random() - 0.5) * 2 * this.shakeIntensity;
-
+    // Camera zoom (for Fatality, without screen shake)
     if (this.cameraZoom !== 1) {
-      ctx.translate(CANVAS_WIDTH / 2 + sx, CANVAS_HEIGHT / 2 + sy);
+      ctx.translate(CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
       ctx.scale(this.cameraZoom, this.cameraZoom);
       ctx.translate(-this.cameraFocusX, -this.cameraFocusY);
-    } else if (this.shakeIntensity > 0.2) {
-      ctx.translate(sx, sy);
     }
 
     const activeStage = this.getActiveStage();
@@ -6176,6 +6564,7 @@ export class FightingGameEngine {
       this.p1.state.startsWith('ZE_GOTINHA_') ||
       this.p1.state.startsWith('GHOSTFACE_') ||
       this.p1.state.startsWith('ARROGANTE_') ||
+      this.p1.state.startsWith('XANDYNHO_') ||
       this.p1.state === 'FATALITY_EXEC';
 
     const drawAnyFighter = (f: Fighter) => {
@@ -6217,6 +6606,10 @@ export class FightingGameEngine {
         }
       } else if (f.id === 'arrogante') {
         if (!this.arroganteSprites.drawArrogante(ctx, f, this.tick, this.phase === 'ROUND_INTRO')) {
+          drawFighter(ctx, f, this.tick);
+        }
+      } else if (f.id === 'xandynho') {
+        if (!this.xandynhoSprites.drawXandynho(ctx, f, this.tick, this.phase === 'ROUND_INTRO')) {
           drawFighter(ctx, f, this.tick);
         }
       } else {
@@ -6429,6 +6822,20 @@ export class FightingGameEngine {
           ctx.fill();
           ctx.restore();
         }
+      } else if (p.type === 'xandynho_note_wave') {
+        if (!this.xandynhoSprites.drawNoteWaveProjectile(ctx, p.x, p.y, p.dir, p.life)) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          const grad = ctx.createRadialGradient(0, 0, 3, 0, 0, p.radius * 1.4);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.5, '#38bdf8');
+          grad.addColorStop(1, 'rgba(139, 92, 246, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.radius * 1.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
       } else {
         // Swirling Crystalline Ice Orb (sprite sheet first, procedural fallback)
         if (!this.subZeroSprites.drawIceOrbProjectile(ctx, p.x, p.y, p.dir, p.life)) {
@@ -6533,6 +6940,14 @@ export class FightingGameEngine {
         ctx.lineTo(-p.size * 0.65, 0);
         ctx.closePath();
         ctx.fill();
+      } else if (p.kind === 'note') {
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.font = `900 ${Math.round(Math.max(12, p.size))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(Math.round(p.maxLife) % 2 === 0 ? '♫' : '♪', 0, 0);
       } else if (p.kind === 'spark') {
         ctx.fillStyle = p.color;
         ctx.fillRect(-p.size * 1.4, -1.2, p.size * 2.8, 2.4);
@@ -6732,7 +7147,9 @@ export class FightingGameEngine {
                         ? '#f87171'
                         : f.id === 'arrogante'
                           ? '#facc15'
-                          : '#7dd3fc';
+                          : f.id === 'xandynho'
+                            ? '#38bdf8'
+                            : '#7dd3fc';
     ctx.textAlign = isLeft ? 'left' : 'right';
     const baseName = !isLeft && this.gameMode === 'vs_ai' ? `${f.name} (IA)` : f.name;
     ctx.fillText(
@@ -6784,7 +7201,9 @@ export class FightingGameEngine {
                 ? '#ec4899'
                 : f.id === 'arrogante'
                   ? '#facc15'
-                  : '#38bdf8';
+                  : f.id === 'xandynho'
+                    ? '#38bdf8'
+                    : '#38bdf8';
     ctx.strokeStyle = '#000000';
     ctx.lineWidth = 5;
     const x = isLeft ? 74 : CANVAS_WIDTH - 74;
@@ -6968,7 +7387,8 @@ export class FightingGameEngine {
       opp.state.startsWith('BARBIE_') ||
       opp.state.startsWith('ZE_GOTINHA_') ||
       opp.state.startsWith('GHOSTFACE_') ||
-      opp.state.startsWith('ARROGANTE_');
+      opp.state.startsWith('ARROGANTE_') ||
+      opp.state.startsWith('XANDYNHO_');
 
     const incomingProj = this.projectiles.find((p) => {
       if (p.ownerIndex === ai.playerIndex) return false;
@@ -7012,7 +7432,7 @@ export class FightingGameEngine {
 
     // Combo chain follow-up on hit
     const hasLightChain =
-      ai.id === 'mc_ratao' || ai.id === 'lucario' || ai.id === 'jotaro' || ai.id === 'barbie' || ai.id === 'ze_gotinha' || ai.id === 'ghostface' || ai.id === 'arrogante';
+      ai.id === 'mc_ratao' || ai.id === 'lucario' || ai.id === 'jotaro' || ai.id === 'barbie' || ai.id === 'ze_gotinha' || ai.id === 'ghostface' || ai.id === 'arrogante' || ai.id === 'xandynho';
     if (
       ai.attackHitRegistered &&
       (ai.state === 'PUNCH' || ai.state === 'LOW_SLASH' || ai.state === 'COMBO_STRIKE') &&
@@ -7116,7 +7536,7 @@ export class FightingGameEngine {
           const r = Math.random();
           const closeWantPower2 =
             (ai.id === 'mc_ratao' && ai.energy >= 50) ||
-            ((ai.id === 'lucario' || ai.id === 'jotaro' || ai.id === 'barbie' || ai.id === 'ze_gotinha' || ai.id === 'ghostface' || ai.id === 'arrogante') &&
+            ((ai.id === 'lucario' || ai.id === 'jotaro' || ai.id === 'barbie' || ai.id === 'ze_gotinha' || ai.id === 'ghostface' || ai.id === 'arrogante' || ai.id === 'xandynho') &&
               Math.random() < 0.48);
           const closeDir =
             ai.id === 'mc_ratao' && ai.energy < 30 ? 0 : Math.random() < 0.65 ? dirToOpp : 0;
@@ -7169,7 +7589,7 @@ export class FightingGameEngine {
         // 5. Mid-range spacing, rush specials, dashes & jump-ins
         const r = Math.random();
         const midWantPower2 =
-          (ai.id === 'lucario' || ai.id === 'jotaro' || ai.id === 'barbie' || ai.id === 'ze_gotinha' || ai.id === 'ghostface' || ai.id === 'arrogante') &&
+          (ai.id === 'lucario' || ai.id === 'jotaro' || ai.id === 'barbie' || ai.id === 'ze_gotinha' || ai.id === 'ghostface' || ai.id === 'arrogante' || ai.id === 'xandynho') &&
           Math.random() < 0.4;
         const midMove = this.resolveSpecialMove(ai, {
           left: dirToOpp === -1,

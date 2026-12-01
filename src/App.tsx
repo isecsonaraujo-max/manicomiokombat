@@ -65,18 +65,51 @@ const INITIAL_SNAPSHOT: GameSnapshot = {
   muted: false,
 };
 
+const FIGHTER_NAMES: Record<FighterId, string> = {
+  kazan: 'SCORPION',
+  subzerox: 'SUB-ZERO',
+  goku: 'GOKU',
+  kratos: 'KRATOS',
+  mc_ratao: 'MC RATÃO',
+  lucario: 'LUCARIO',
+  jotaro: 'JOTARO',
+  barbie: 'BARBIE',
+  ze_gotinha: 'ZÉ GOTINHA',
+  ghostface: 'GHOST FACE',
+  arrogante: 'ARROGANTE',
+  xandynho: 'XANDYNHO',
+};
+
+const FIGHTER_SPECIAL_HINTS: Record<FighterId, string> = {
+  kazan: 'Arpão',
+  subzerox: 'Esfera',
+  goku: 'Ki/Kamehameha (Dir+Esp)',
+  kratos: 'Correntes/Ira (Dir+Esp)',
+  mc_ratao: 'Poderes (Dir+Esp)',
+  lucario: 'Aura/Super (Dir+Esp)',
+  jotaro: 'Stand/Time Stop (Dir+Esp)',
+  barbie: 'Estrela/Super (Dir+Esp)',
+  ze_gotinha: 'SUS/Super (Dir+Esp)',
+  ghostface: 'Sombra/Super (Dir+Esp)',
+  arrogante: 'Bola/Super (Dir+Esp)',
+  xandynho: 'Onda/Sinfonia (Dir+Esp)',
+};
+
 function fighterName(id: FighterId): string {
-  if (id === 'kazan') return 'SCORPION';
-  if (id === 'goku') return 'GOKU';
-  if (id === 'kratos') return 'KRATOS';
-  if (id === 'mc_ratao') return 'MC RATÃO';
-  if (id === 'lucario') return 'LUCARIO';
-  if (id === 'jotaro') return 'JOTARO';
-  if (id === 'barbie') return 'BARBIE';
-  if (id === 'ze_gotinha') return 'ZÉ GOTINHA';
-  if (id === 'ghostface') return 'GHOST FACE';
-  if (id === 'arrogante') return 'ARROGANTE';
-  return 'SUB-ZERO';
+  return FIGHTER_NAMES[id] ?? 'SUB-ZERO';
+}
+
+function hasPower2Move(id: FighterId): boolean {
+  return (
+    id === 'mc_ratao' ||
+    id === 'lucario' ||
+    id === 'jotaro' ||
+    id === 'barbie' ||
+    id === 'ze_gotinha' ||
+    id === 'ghostface' ||
+    id === 'arrogante' ||
+    id === 'xandynho'
+  );
 }
 
 const DIFFICULTY_LABELS: Record<AiDifficulty, string> = {
@@ -403,7 +436,7 @@ export default function App() {
                 <strong className="font-mono text-slate-100">
                   {formatKeyCode(bindings.p1.punch)}/{formatKeyCode(bindings.p1.kick)}
                 </strong>{' '}
-                Golpes
+                {snap.p1FighterId === 'xandynho' ? 'Música' : 'Golpes'}
               </span>
               <span aria-hidden="true">·</span>
               <span>
@@ -417,37 +450,11 @@ export default function App() {
               <span>
                 <strong className="font-mono text-orange-300">
                   {formatKeyCode(bindings.p1.special)}
-                  {snap.p1FighterId === 'mc_ratao' ||
-                  snap.p1FighterId === 'lucario' ||
-                  snap.p1FighterId === 'jotaro' ||
-                  snap.p1FighterId === 'barbie' ||
-                  snap.p1FighterId === 'ze_gotinha' ||
-                  snap.p1FighterId === 'ghostface' ||
-                  snap.p1FighterId === 'arrogante'
+                  {hasPower2Move(snap.p1FighterId)
                     ? `/${formatKeyCode(bindings.p1.power2)}`
                     : ''}
                 </strong>{' '}
-                {snap.p1FighterId === 'kazan'
-                  ? 'Arpão'
-                  : snap.p1FighterId === 'goku'
-                    ? 'Ki/Kamehameha (Dir+Esp)'
-                    : snap.p1FighterId === 'kratos'
-                      ? 'Correntes/Ira (Dir+Esp)'
-                      : snap.p1FighterId === 'mc_ratao'
-                        ? 'Poderes (Dir+Esp)'
-                        : snap.p1FighterId === 'lucario'
-                          ? 'Aura/Super (Dir+Esp)'
-                          : snap.p1FighterId === 'jotaro'
-                            ? 'Stand/Time Stop (Dir+Esp)'
-                            : snap.p1FighterId === 'barbie'
-                              ? 'Estrela/Super (Dir+Esp)'
-                              : snap.p1FighterId === 'ze_gotinha'
-                                ? 'SUS/Super (Dir+Esp)'
-                                : snap.p1FighterId === 'ghostface'
-                                  ? 'Sombra/Super (Dir+Esp)'
-                                  : snap.p1FighterId === 'arrogante'
-                                    ? 'Bola/Super (Dir+Esp)'
-                                    : 'Esfera'}
+                {FIGHTER_SPECIAL_HINTS[snap.p1FighterId]}
               </span>
               <span aria-hidden="true">·</span>
               <span>
@@ -486,7 +493,7 @@ export default function App() {
                   <strong className="font-mono text-slate-100">
                     {formatKeyCode(bindings.p2.punch)}/{formatKeyCode(bindings.p2.kick)}
                   </strong>{' '}
-                  Golpes
+                  {snap.p2FighterId === 'xandynho' ? 'Música' : 'Golpes'}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>
@@ -500,37 +507,11 @@ export default function App() {
                 <span>
                   <strong className="font-mono text-cyan-300">
                     {formatKeyCode(bindings.p2.special)}
-                    {snap.p2FighterId === 'mc_ratao' ||
-                    snap.p2FighterId === 'lucario' ||
-                    snap.p2FighterId === 'jotaro' ||
-                    snap.p2FighterId === 'barbie' ||
-                    snap.p2FighterId === 'ze_gotinha' ||
-                    snap.p2FighterId === 'ghostface' ||
-                    snap.p2FighterId === 'arrogante'
+                    {hasPower2Move(snap.p2FighterId)
                       ? `/${formatKeyCode(bindings.p2.power2)}`
                       : ''}
                   </strong>{' '}
-                  {snap.p2FighterId === 'kazan'
-                    ? 'Arpão'
-                    : snap.p2FighterId === 'goku'
-                      ? 'Ki/Kamehameha (Dir+Esp)'
-                      : snap.p2FighterId === 'kratos'
-                        ? 'Correntes/Ira (Dir+Esp)'
-                        : snap.p2FighterId === 'mc_ratao'
-                          ? 'Poderes (Dir+Esp)'
-                          : snap.p2FighterId === 'lucario'
-                            ? 'Aura/Super (Dir+Esp)'
-                            : snap.p2FighterId === 'jotaro'
-                              ? 'Stand/Time Stop (Dir+Esp)'
-                              : snap.p2FighterId === 'barbie'
-                                ? 'Estrela/Super (Dir+Esp)'
-                                : snap.p2FighterId === 'ze_gotinha'
-                                  ? 'SUS/Super (Dir+Esp)'
-                                  : snap.p2FighterId === 'ghostface'
-                                    ? 'Sombra/Super (Dir+Esp)'
-                                    : snap.p2FighterId === 'arrogante'
-                                      ? 'Bola/Super (Dir+Esp)'
-                                      : 'Esfera'}
+                  {FIGHTER_SPECIAL_HINTS[snap.p2FighterId]}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>

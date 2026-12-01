@@ -552,6 +552,52 @@ export function ControlsModal({
               </div>
             </div>
           </div>
+
+          {/* Xandynho Moveset Reference */}
+          <div className="border border-cyan-400/40 bg-indigo-950/20 p-3 md:col-span-2">
+            <div className="mb-2 flex items-center justify-between border-b border-cyan-400/25 pb-1.5">
+              <span className="text-xs font-black tracking-[0.16em] text-cyan-300">
+                LISTA DE GOLPES &amp; PODERES — XANDYNHO
+              </span>
+              <span className="text-[11px] text-violet-200/90">
+                Mestre do Teclado · Sem soco ou chute — só música do teclado
+              </span>
+            </div>
+            <div className="grid gap-3 text-[11px] text-slate-300 sm:grid-cols-3">
+              <div>
+                <p className="mb-1 font-bold text-amber-300">Ataques Musicais</p>
+                <ul className="space-y-0.5">
+                  <li>Botão 1: Nota Rápida / 3x = Acorde Sonoro</li>
+                  <li>Frente + Botão 1: Onda Musical</li>
+                  <li>Trás + Botão 1: Acorde · Baixo + Botão 1: Pilar Sonoro</li>
+                  <li>Botão 2: Espinhos Sônicos · Frente + Botão 2: Onda Musical</li>
+                  <li>Trás + Botão 2: Acorde · Baixo + Botão 2: Bass Drop</li>
+                  <li>No Ar + Botão 1/2: Keytar Dash Aéreo</li>
+                </ul>
+              </div>
+              <div>
+                <p className="mb-1 font-bold text-cyan-300">
+                  Poder 1 ({formatKeyCode(draft.p1.special)} / {formatKeyCode(draft.p2.special)})
+                </p>
+                <ul className="space-y-0.5">
+                  <li>Neutro: Onda de Notas (Projétil)</li>
+                  <li>Frente: Keytar Dash Rush</li>
+                  <li>Cima / Baixo: Bass Drop (Impacto Roxo)</li>
+                </ul>
+              </div>
+              <div>
+                <p className="mb-1 font-bold text-violet-300">
+                  Poder 2 ({formatKeyCode(draft.p1.power2)} / {formatKeyCode(draft.p2.power2)})
+                </p>
+                <ul className="space-y-0.5">
+                  <li>Neutro: Sinfonia Suprema (Super)</li>
+                  <li>Frente: Keytar Dash Rush</li>
+                  <li>Baixo: Bass Drop</li>
+                  <li>Botão 1 + Botão 2 no Finish Him: Concerto Fatal</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -691,6 +691,51 @@ export function computeSpriteMotion(
       }
       break;
     }
+
+    case 'XANDYNHO_KEYTAR_RUSH': {
+      if (frame < 5) {
+        const crouch = frame / 5;
+        scaleX = 1 + crouch * 0.06;
+        scaleY = 1 - crouch * 0.06;
+        tiltRad = 0.06 * crouch;
+      } else {
+        const surge = Math.max(0, 1 - (frame - 5) / 14);
+        scaleX = 1 + surge * 0.12;
+        scaleY = 1 - surge * 0.05;
+        tiltRad = 0.11 * surge;
+        offsetX = 10 * surge;
+      }
+      break;
+    }
+
+    case 'XANDYNHO_BASS_DROP': {
+      if (frame < 7) {
+        const lift = Math.min(1, frame / 6);
+        scaleX = 1 - lift * 0.05;
+        scaleY = 1 + lift * 0.08;
+        offsetY = -9 * lift;
+      } else {
+        const slam = Math.max(0, 1 - (frame - 7) / 12);
+        scaleX = 1 + slam * 0.14;
+        scaleY = 1 - slam * 0.11;
+        offsetY = 5 * slam;
+      }
+      break;
+    }
+
+    case 'XANDYNHO_SUPER': {
+      if (frame < 10) {
+        const vibe = Math.sin(frame * 1.1) * 0.03;
+        scaleX = 1 + vibe;
+        scaleY = 1.05 - vibe;
+      } else {
+        const crescendo = Math.max(0, 1 - (frame - 10) / 18);
+        scaleX = 1 + crescendo * 0.13;
+        scaleY = 1 + crescendo * 0.08;
+        offsetY = -4 * crescendo;
+      }
+      break;
+    }
   }
 
   // Elastic landing squash on top of grounded states

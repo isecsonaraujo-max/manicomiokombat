@@ -1,4 +1,16 @@
-export type FighterId = 'kazan' | 'subzerox' | 'goku' | 'kratos' | 'mc_ratao' | 'lucario' | 'jotaro' | 'barbie' | 'ze_gotinha' | 'ghostface' | 'arrogante';
+export type FighterId =
+  | 'kazan'
+  | 'subzerox'
+  | 'goku'
+  | 'kratos'
+  | 'mc_ratao'
+  | 'lucario'
+  | 'jotaro'
+  | 'barbie'
+  | 'ze_gotinha'
+  | 'ghostface'
+  | 'arrogante'
+  | 'xandynho';
 
 export type GameMode = 'vs_ai' | 'vs_p2';
 
@@ -67,6 +79,9 @@ export type FighterState =
   | 'ARROGANTE_CROWN_DASH'
   | 'ARROGANTE_SLIDE_SHOT'
   | 'ARROGANTE_SUPER'
+  | 'XANDYNHO_KEYTAR_RUSH'
+  | 'XANDYNHO_BASS_DROP'
+  | 'XANDYNHO_SUPER'
   | 'HITSTUN'
   | 'LAUNCHED'
   | 'KNOCKDOWN'
@@ -200,7 +215,8 @@ export interface Projectile {
     | 'pink_star_blast'
     | 'ze_gotinha_blast'
     | 'ghostface_knife'
-    | 'arrogante_ball';
+    | 'arrogante_ball'
+    | 'xandynho_note_wave';
   x: number;
   y: number;
   originX: number;
@@ -227,7 +243,7 @@ export interface Particle {
   life: number;
   maxLife: number;
   gravity: number;
-  kind: 'spark' | 'blood' | 'fire' | 'ice' | 'ember' | 'shard' | 'ring' | 'smoke';
+  kind: 'spark' | 'blood' | 'fire' | 'ice' | 'ember' | 'shard' | 'ring' | 'smoke' | 'note';
   rotation: number;
   vRot: number;
 }

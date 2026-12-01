@@ -1,6 +1,0 @@
-{
-  "summary":  "Implementation plan for integrating Kratos as the 5th playable fighter in DOPAMINA, covering beige-backdrop sprite isolation (preserving fire trails, stretched chains, and floating knockdown blades), 22-pose combat state machine, 5 Blades of Chaos special moves, dynamic chain/explosion hitboxes, and Fatality sequence.",
-  "updatedAt":  "2026-11-24T14:25:06.454218862Z",
-  "requestFeedback":  true,
-  "userFacing":  true
-}
